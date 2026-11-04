@@ -262,7 +262,7 @@
                                                         @endif
 
                                                         <small class="tb-artist-album-track-stream">
-                                                            Tap to Stream
+                                                            Tap to Discover
                                                         </small>
                                                     </span>
 
@@ -358,7 +358,7 @@
                                 @endif
 
                                 <span class="tb-artist-detail-card-action">
-                                    Discover &amp; Stream →
+                                    Discover →
                                 </span>
                             </span>
                         </a>
@@ -430,7 +430,7 @@
                                 @endif
 
                                 <span class="tb-artist-detail-card-action">
-                                    Watch Video →
+                                    Discover Video →
                                 </span>
                             </span>
                         </a>

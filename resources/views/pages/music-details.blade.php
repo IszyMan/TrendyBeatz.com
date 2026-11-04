@@ -329,32 +329,118 @@
                     @else
                         <div class="tb-copyright-fair-use">
                             <p>
-                                <strong>Fair Use Notice</strong>
+                                <strong>Fair Use Doctrine Exception!</strong>
                             </p>
 
                             <p>
-                                This notice relates to
+                                This Music News Post is covered under the Doctrine of Fair Use and Implied Permission. This post is a music news publication made to promote and announce the new Music release <strong class="tb-copyright-full-title">{{ $fullTitle }}</strong>. This post promotes the artistic craft of the artists and is in full compliance with copyright Laws. This post contains Public Embeds and Links to only Licensed Streaming Platforms like Apple Music, YouTube, Spotify and Audiomack for our users to navigate and legally listen and stream the songs. No part of this publication hinders or hampers the revenue of the artists as all streams and revenues from the links embedded on this page go directly to the copyright holders via the Licensed Streaming Platforms. The Audio file of this music is NOT Stored on our server, we DON'T provide or allow the Audio file of this music for download, we only link to the Legal Pages on Licensed streaming platforms which is in line with the "server test" affirmed as "No copyright infringement" by the Court in Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007). The Court already established in  Hunley v. Instagram, LLC (73 F.4th 1060) and Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007) that "Embedding" of copyrighted materials from Licensed platforms do not amount to copyright infringement. 
+                                <!--This notice relates to
                                 <strong class="tb-copyright-full-title">{{ $fullTitle }}</strong>.
                                 All copyrights in this song, its recording and associated
-                                artwork belong to their respective copyright holders.
+                                artwork belong to their respective copyright holders.-->
                             </p>
 
-                            <p>
+                            <!--<p>
                                 TrendyBeatz presents this page for music discovery,
                                 information and commentary. No ownership of the song
                                 or its associated materials is claimed.
-                            </p>
+                            </p>-->
 
                             
                         </div>
 
                         <div class="tb-copyright-dmca">
                             Do you want a DMCA removal? Send a removal email to
-                            <a href="mailto:DMCA@Trendybeatz.com">
-                                DMCA@Trendybeatz.com
+                            <a href="mailto:info@trendybeatz.com">
+                                info@trendybeatz.com
                             </a>.
                         </div>
                     @endif
+                </div>
+            </dialog>
+            
+            <dialog
+                id="tb-embed-license-dialog"
+                class="tb-copyright-dialog tb-copyright-dialog--fair-use"
+                aria-labelledby="tb-embed-license-title"
+            >
+                <div class="tb-copyright-header">
+                    <h2 id="tb-embed-license-title">
+                        Embed License
+                    </h2>
+            
+                    <button
+                        type="button"
+                        class="tb-copyright-close"
+                        data-embed-license-close
+                        aria-label="Close embed license"
+                    >
+                        &times;
+                    </button>
+                </div>
+            
+                <div class="tb-copyright-body">
+                    <div class="tb-copyright-fair-use">
+                
+                        {{-- YouTube License --}}
+                        <div data-embed-license-content="YouTube" hidden>
+                            <p>
+                                <strong>YouTube Embed License and Copyright Notice</strong>
+                            </p>
+                
+                            <p>
+                                This publication features an embedded YouTube video relating
+                                to <strong class="tb-copyright-full-title">{{ $fullTitle }}</strong>. The video is displayed
+                                through YouTube's official embedding functionality to enable
+                                visitors to discover and watch the content directly on the
+                                YouTube platform.
+                            </p>
+                
+                            
+                        </div>
+                
+                        {{-- Audiomack License --}}
+                        <div data-embed-license-content="Audiomack" hidden>
+                            <p>
+                                <strong>Audiomack Embed License and Copyright Notice</strong>
+                            </p>
+                
+                            <p>
+                                This publication features an embedded Audiomack player for
+                                <strong class="tb-copyright-full-title">{{ $fullTitle }}</strong>. The player is provided
+                                through Audiomack's official embedding functionality so
+                                visitors can listen to the music directly on the Audiomack
+                                platform.
+                            </p>
+                
+                            
+                        </div>
+                
+                        {{-- Digital Store License --}}
+                        <div data-embed-license-content="Digital Store" hidden>
+                            <p>
+                                <strong>Digital Store Link License and Copyright Notice</strong>
+                            </p>
+                
+                            <p>
+                                This publication provides an external digital store link
+                                relating to <strong class="tb-copyright-full-title">{{ $fullTitle }}</strong>. The link
+                                directs visitors to the relevant digital music store where
+                                they can access, purchase or stream the release, subject to
+                                the services offered by that store.
+                            </p>
+                
+                            
+                        </div>
+                
+                        <div class="tb-copyright-dmca">
+                            For copyright-related enquiries or removal requests, contact
+                            <a href="mailto:info@trendybeatz.com">
+                                info@trendybeatz.com
+                            </a>.
+                        </div>
+                
+                    </div>
                 </div>
             </dialog>
         </div>
@@ -481,9 +567,9 @@
 
   
         @if ($youtubeEmbed || $audiomackEmbed || $digitalStoreUrl || $hasAudioFile)
-            <section class="tb-music-detail-listening">
+            <!--<section class="tb-music-detail-listening">
 
-              <!--  {{-- YouTube and Audiomack --}}
+               {{-- YouTube and Audiomack --}}
                 @if ($youtubeEmbed || $audiomackEmbed)
                     <h2>
                         Stream {{ $fullTitle }} Legally on TrendyBeatz Below:
@@ -499,12 +585,24 @@
                                 allowfullscreen
                             ></iframe>
                         </div>
+                        
+                        <button
+                            type="button"
+                            class="tb-copyright-link tb-embed-license-link"
+                            data-embed-license-open
+                            data-embed-platform="YouTube"
+                            data-embed-artist="{{ $artistName }}"
+                            data-embed-song="{{ $fullTitle }}"
+                        >
+                            <span class="tb-embed-license-label">Embed License:</span>
+                            <span class="tb-embed-license-action">View License</span>
+                        </button>
                     @endif
 
-                      <br>
-                    <!--<h2>Stream {{ $fullTitle }} on Audiomack</h2>-->
+                      <br><br>
+                    <h2>Stream {{ $fullTitle }} on Audiomack</h2>
 
-                    <!--@if ($audiomackEmbed)
+                    @if ($audiomackEmbed)
                         <div class="tb-music-detail-audiomack">
                             <iframe
                                 src="{{ $audiomackEmbed }}"
@@ -513,28 +611,61 @@
                                 allow="autoplay"
                             ></iframe>
                         </div>
+                        
+                        <button
+                            type="button"
+                            class="tb-copyright-link tb-embed-license-link"
+                            data-embed-license-open
+                            data-embed-platform="Audiomack"
+                            data-embed-artist="{{ $artistName }}"
+                            data-embed-song="{{ $fullTitle }}"
+                        >
+                            <span class="tb-embed-license-label">Embed License:</span>
+                            <span class="tb-embed-license-action">View License</span>
+                        </button>
                     @endif
                 @endif
+                
+                <br><br>
 
                 {{-- Digital store --}}
                 @if ($digitalStoreUrl)
                     <div class="tb-music-detail-digital">
-                        <!--<h2>
+                
+                        <h2>
                             Stream {{ $fullTitle }} on Digital Store
-                        </h2>-->
-
-                       <!-- <a
-                            class="tb-music-detail-store"
-                            href="{{ $digitalStoreUrl }}"
-                            target="_blank"
-                            rel="nofollow"
-                        >
-                            Stream {{ $fullTitle }} on Digital Store
-                        </a>
-                    </div>-->
+                        </h2>
+                
+                        <div class="tb-music-detail-digital-actions">
+                
+                            <a
+                                class="tb-music-detail-store"
+                                href="{{ $digitalStoreUrl }}"
+                                target="_blank"
+                                rel="nofollow"
+                            >
+                                Stream {{ $fullTitle }} on Digital Store
+                            </a>
+                
+                            <button
+                                type="button"
+                                class="tb-copyright-link tb-embed-license-link"
+                                data-embed-license-open
+                                data-embed-platform="Digital Store"
+                                data-embed-artist="{{ $artistName }}"
+                                data-embed-song="{{ $fullTitle }}"
+                            >
+                                <span class="tb-embed-license-label">Embed License:</span>
+                                <span class="tb-embed-license-action">View License</span>
+                            </button>
+                
+                        </div>
+                    </div>
                 @endif
+                
+                <br><br>
 
-                <!--{{-- MP3 playback and download --}}
+               {{-- MP3 playback and download --}}
                 @if ($hasAudioFile)
                     <div class="tb-music-detail-audio">
                         <h2>Listen and Download {{ $fullTitle }} Legal Mp3</h2>
@@ -545,6 +676,17 @@
                             express request and direct permission from the
                             copyright holder.
                         </p>
+                        
+                        <button
+                            type="button"
+                            class="tb-copyright-link tb-mp3-license-link"
+                            data-copyright-open
+                            aria-haspopup="dialog"
+                            aria-controls="tb-copyright-dialog"
+                        >
+                            <span class="tb-embed-license-label">Copyright License:</span>
+                            <span class="tb-embed-license-action">View License</span>
+                        </button>
 
                         <audio controls preload="none">
                             <source src="{{ $trackUrl }}">
@@ -559,8 +701,8 @@
                             Download {{ $fullTitle }} Mp3 Music Legally
                         </a>
                     </div>
-                @endif-->
-            </section>
+                @endif
+            </section>-->
         @endif
   <br>
   <div id="taboola-below-article-thumbnails"></div>
@@ -638,7 +780,7 @@
                                 </b>
                             </span>
 
-                            <small>Tap to Stream</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach
@@ -655,7 +797,7 @@
     @if ($artistVideos->isNotEmpty())
     <section class="tb-music-detail-discovery">
         <h2 class="tb-music-detail-heading">
-            Discover &amp; Watch {{ $artistName }} Videos
+            Discover {{ $artistName }} Videos
         </h2>
 
         <div class="tb-music-detail-discovery-list">
@@ -688,7 +830,7 @@
                             @endif
                         </b>
 
-                            <small>Watch video</small>
+                            <small>Discover video</small>
                         </span>
                     </a>
                 @endforeach
@@ -729,7 +871,7 @@
     @if ($collaborations->isNotEmpty())
         <section class="tb-music-detail-discovery">
             <h2 class="tb-music-detail-heading">
-                Discover and Stream
+                Discover
                 {{ $artistName }} Various Collaborations
             </h2>
 
@@ -760,7 +902,7 @@
                             @endif
                             </b>
 
-                            <small>Tap to Stream</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach
@@ -771,7 +913,7 @@
     @if ($latestMusic->isNotEmpty())
         <section class="tb-music-detail-discovery">
             <h2 class="tb-music-detail-heading">
-                Discover and Stream Latest Music
+                Discover Latest Music
                 &amp; Videos Below
             </h2>
 
@@ -811,8 +953,8 @@
 
                             <small>
                                 {{ $isVideo
-                                    ? 'Watch Video'
-                                    : 'Tap to Stream' }}
+                                    ? 'Discover Video'
+                                    : 'Tap to Discover' }}
                             </small>
                         </span>
                     </a>

@@ -56,8 +56,8 @@
 
                     <span class="tb-home-mix-actions">
                         <span class="tb-home-mix-discover">Discover</span>
-                        <span class="tb-home-mix-separator">|</span>
-                        <span class="tb-home-mix-listen">Listen</span>
+                        <!--<span class="tb-home-mix-separator">|</span>
+                        <span class="tb-home-mix-listen">Listen</span>-->
                     </span>
                 </span>
             </a>

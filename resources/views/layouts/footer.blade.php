@@ -82,6 +82,10 @@
             <a href="{{ route('page.disclaimer') }}">
                 Disclaimer
             </a>
+            
+            <a href="{{ route('page.copyright') }}">
+                Copyright Licensing
+            </a>
         </section>
 
        <section class="footer-address" style="line-height: 1.7;">

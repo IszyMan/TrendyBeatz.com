@@ -349,32 +349,32 @@
                         @else
                             <div class="tb-copyright-fair-use">
                                 <p>
-                                    <strong>Fair Use Notice</strong>
+                                    <strong>Fair Use Doctrine</strong>
                                 </p>
 
                                 <p>
-                                    This notice relates to the music video for
-                                    <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>.
+                                    This Music News Post is covered under the Doctrine of Fair Use and Implied Permission. This post is a music news publication made to promote and announce the new Music video release <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>. This post promotes the artistic craft of the artists and is in full compliance with copyright Laws. This post contains Public Embeds and Links to only Licensed Streaming Platforms like Apple Music, YouTube, Spotify and Audiomack for our users to navigate and legally listen and stream the songs. No part of this publication hinders or hampers the revenue of the artists as all streams and revenues from the links embedded on this page go directly to the copyright holders via the Licensed Streaming Platforms. The video file of this music is NOT Stored on our server, we DON'T provide or allow the video file of this video for download, we only link to the Legal Pages on Licensed streaming platforms which is in line with the "server test" affirmed as "No copyright infringement" by the Court in Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007). The Court already established in  Hunley v. Instagram, LLC (73 F.4th 1060) and Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007) that "Embedding" of copyrighted materials from Licensed platforms do not amount to copyright infringement. 
+                                    <!--<strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>.
                                     All copyrights in this video, its sound recording
                                     and associated artwork belong to their respective
-                                    copyright holders.
+                                    copyright holders.-->
                                 </p>
 
-                                <p>
+                                <!--<p>
                                     TrendyBeatz presents this page for music discovery,
                                     information and commentary. No ownership of the
                                     video or its associated materials is claimed.
-                                </p>                           
+                                </p> -->                          
 
                             
 
                             </div>
 
-                            <div class="tb-copyright-dmca">
-                                Do you want a DMCA removal? Send a removal email to
-                                <a href="mailto:DMCA@Trendybeatz.com">
-                                    DMCA@Trendybeatz.com
-                                </a>.
+                        <div class="tb-copyright-dmca">
+                            Do you want a DMCA removal? Send a removal email to
+                            <a href="mailto:info@trendybeatz.com">
+                                info@trendybeatz.com
+                            </a>.
                             </div>
                         @endif
                     </div>
@@ -534,7 +534,7 @@
         @if ($otherVideos->isNotEmpty())
             <section class="tb-music-detail-discovery">
                 <h2 class="tb-music-detail-heading">
-                    Discover &amp; Watch {{ $artistName }} Other Videos
+                    Discover {{ $artistName }} Other Videos
                 </h2>
 
                 <div class="tb-music-detail-discovery-list">
@@ -559,7 +559,7 @@
                                 </span>
 
                                 <small>
-                                    Tap to watch                                    
+                                    Tap to Discover                                    
                                 </small>
                             </span>
                         </a>
@@ -571,7 +571,7 @@
         @if ($artistSongs->isNotEmpty())
             <section class="tb-music-detail-discovery">
                 <h2 class="tb-music-detail-heading">
-                    Discover &amp; Stream {{ $artistName }} Other Songs
+                    Discover {{ $artistName }} Other Songs
                 </h2>
 
                 <div class="tb-music-detail-discovery-list">
@@ -592,7 +592,7 @@
                                     </span>
                                 @endif
 
-                                <small>Tap to Stream</small>
+                                <small>Tap to Discover</small>
                             </span>
                         </a>
                     @endforeach
@@ -633,7 +633,7 @@
                                     @endif
                             </span>
 
-                            <small>Tap to Stream</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach
@@ -657,7 +657,7 @@
                                       <b>  feat. {{ $item->Featuring }}</b>
                                     @endif
                             </span>
-                            <small>Tap to Watch</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach

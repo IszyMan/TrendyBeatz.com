@@ -179,6 +179,8 @@ Route::controller(StaticPageController::class)->group(function () {
     Route::get('/disclaimer', 'disclaimer')->name('page.disclaimer');
 
     Route::get('/dmca', 'dmca')->name('page.dmca');
+    
+    Route::get('/copyright-licensing', 'copyrightLicensing')->name('page.copyright');
 });
 
 
