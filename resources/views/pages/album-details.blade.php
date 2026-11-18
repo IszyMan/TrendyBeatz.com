@@ -5,10 +5,10 @@
     $albumTitle = trim((string) $album->title);
     $displayTitle = $artistName . ' - ' . $albumTitle;
 
-    $pageTitle = 'DOWNLOAD: ' . $displayTitle
-        . ' » TrendyBeatz';
+    $pageTitle = 'Stream: ' . $displayTitle
+        . ' Â» TrendyBeatz';
 
-    $descriptionStart = 'Download '
+    $descriptionStart = 'Stream '
         . $artistName . ' ' . $albumTitle . ':';
 
     $albumWriteUp = trim(
@@ -43,10 +43,7 @@
         'TrendyBeatz album downloads',
     ]);
 
-    $canonicalUrl = route('albums.show', [
-        $album->id,
-        $correctSlug,
-    ]);
+    $canonicalUrl = \App\Support\AlbumUrl::detail($album);
 
     $cover = trim((string) $album->cover_url);
 
@@ -122,7 +119,7 @@
                     <strong>{{ $album->posted_by_name }}</strong>
                 </a>
 
-                <span aria-hidden="true">•</span>
+                <span aria-hidden="true"></span>
             @endif
 
                 <time datetime="{{ $currentDate->toDateString() }}">
@@ -151,6 +148,37 @@
                     <strong>Title:</strong>
                   <span class="tb-music-detail-green">  {{ $albumTitle }}</span>
                 </p>
+                
+                
+                @if (filled($album->featuring))
+                    @php
+                        $featuredArtists = collect(
+                            preg_split(
+                                '/\s*[,;&]\s*/u',
+                                trim((string) $album->featuring),
+                                -1,
+                                PREG_SPLIT_NO_EMPTY
+                            )
+                        )->map(fn ($name) => trim($name))
+                         ->filter()
+                         ->values();
+                    @endphp
+                
+                    <p>
+                        <strong>Featuring:</strong>
+                
+                        <span class="tb-music-detail-blue">
+                            @foreach ($featuredArtists as $featuredArtist)
+                                <a
+                                    href="{{ route('artists.show', [
+                                        'slug' => \Illuminate\Support\Str::slug($featuredArtist),
+                                    ]) }}"
+                                    style="text-decoration: none;"
+                                >{{ $featuredArtist }}</a>@if (! $loop->last), @endif
+                            @endforeach
+                        </span>
+                    </p>
+                @endif
 
                 @if ($releaseDate)
                     <p>
@@ -190,9 +218,120 @@
                     <strong>Track List:</strong>
                     {{ $tracks->count() }}
                 </p>
+
+
+                @php
+                    $copyrightFilename = basename(
+                        trim((string) ($album->copyright_image ?? ''))
+                    );
+
+                    $hasCopyrightPermission = $copyrightFilename !== '';
+
+                    $copyrightLabel = $hasCopyrightPermission
+                        ? 'Direct Copyright Permission'
+                        : 'Fair Use';
+
+                    $copyrightImageUrl = $hasCopyrightPermission
+                        ? asset('images/copyright/' . $copyrightFilename)
+                        : null;
+
+                    $copyrightFeaturing = trim((string) ($album->featuring ?? ''));
+
+                    $copyrightAlbumTitle = $artistName . ' - ' . $albumTitle;
+
+                    if (
+                        $copyrightFeaturing !== ''
+                        && !preg_match('/\b(?:ft|feat|featuring)\.?\s/i', $albumTitle)
+                    ) {
+                        $copyrightAlbumTitle .= ' ft. ' . $copyrightFeaturing;
+                    }
+                @endphp
+
+                <p class="tb-copyright-row">
+                    <strong>Copyright License:</strong>
+
+                    <button
+                        type="button"
+                        class="tb-copyright-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        {{ $copyrightLabel }}
+                    </button>
+                </p>
+
+                <dialog
+                    id="tb-copyright-dialog"
+                    class="tb-copyright-dialog{{ $hasCopyrightPermission ? '' : ' tb-copyright-dialog--fair-use' }}"
+                    aria-labelledby="tb-copyright-title"
+                >
+                    <div class="tb-copyright-header">
+                        <h2 id="tb-copyright-title">
+                            {{ $copyrightLabel }}
+                        </h2>
+
+                        <button
+                            type="button"
+                            class="tb-copyright-close"
+                            data-copyright-close
+                            aria-label="Close copyright notice"
+                            autofocus
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="tb-copyright-body">
+                        @if ($hasCopyrightPermission)
+                            <img
+                                class="tb-copyright-image"
+                                src="{{ $copyrightImageUrl }}"
+                                alt="{{ $copyrightLabel }} notice for {{ $displayTitle }}"
+                            >
+
+                            <p class="tb-copyright-image-error" hidden>
+                                The notice image is currently unavailable.
+                            </p>
+                        @else
+                            <div class="tb-copyright-fair-use">
+                                <p>
+                                    <strong>Fair Use Doctrine!</strong>
+                                </p>
+
+                                <p>
+                                    This Music News Post is covered under the Doctrine of Fair Use and Implied Permission. This post is a music album news publication made to promote and announce the new Music album release <strong class="tb-copyright-full-title">{{ $copyrightAlbumTitle }}</strong>. This post promotes the artistic craft of the artists and is in full compliance with copyright Laws. This post contains Public Embeds and Links to only Licensed Streaming Platforms like Apple Music, YouTube, Spotify and Audiomack for our users to navigate and legally listen and stream the songs. No part of this publication hinders or hampers the revenue of the artists as all streams and revenues from the links embedded on this page go directly to the copyright holders via the Licensed Streaming Platforms. The audio file of all music on this album is NOT Stored on our server, we DON'T provide or allow the Audio file of any music in this Album for download, we only link to the Legal Pages on Licensed streaming platforms which is in line with the "server test" affirmed as "No copyright infringement" by the Court in Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007). The Court already established in  Hunley v. Instagram, LLC (73 F.4th 1060) and Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007) that "Embedding" of copyrighted materials from Licensed platforms do not amount to copyright infringement. 
+                                    <!--<strong class="tb-copyright-full-title">{{ $copyrightAlbumTitle }}</strong>.
+                                    All copyrights in this album, its individual songs,
+                                    sound recordings and associated artwork belong
+                                    to their respective copyright holders.-->
+                                </p>
+
+                                <!--<p>
+                                    TrendyBeatz presents this page for music discovery,
+                                    information and commentary. No ownership of the
+                                    album or its associated materials is claimed.
+                                </p>-->
+                                
+                            </div>
+
+                        <div class="tb-copyright-dmca">
+                            Do you want a DMCA removal? Send a removal email to
+                            <a href="mailto:info@trendybeatz.com">
+                                dmca@trendybeatz.com
+                            </a>.
+                            </div>
+                        @endif
+                    </div>
+                </dialog>
             </div>
         </section>
-
+        
+    <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV28"></div><script>/* MPU fixed size */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV28"+String.fromCharCode(38)+"f=28"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
         <section class="tb-music-detail-section">
             <h2 class="tb-music-detail-heading">
                 About This Album
@@ -203,13 +342,13 @@
                     {{ $descriptionStart }}
                 </p>
 
-                @if ($albumWriteUp !== '')
+               @if ($albumWriteUp !== '')
                     @foreach (
                         preg_split('/\R{2,}/', trim((string) $album->description))
                         as $paragraph
                     )
                         @if (filled(strip_tags($paragraph)))
-                            <p>{{ strip_tags($paragraph) }}</p>
+                            <p>{!! nl2br(e(strip_tags($paragraph))) !!}</p>
                         @endif
                     @endforeach
                 @else
@@ -218,8 +357,33 @@
                         songs below.
                     </p>
                 @endif
+                
+                
+                <!--<p class="tb-artist-discovery-note">
+                    <em>
+                        Discover Latest {{ $artistName }} Albums/EP's, Songs / Music
+                         &amp; Videos right here On TrendyBeatz.
+                    </em>
+                </p>-->
             </div>
         </section>
+        
+        
+       <!-- {{-- Digital store --}}
+        @if (!empty($digitalStoreUrl))
+            <div class="tb-music-detail-digital">
+                <a
+                    class="tb-music-detail-store"
+                    href="{{ $digitalStoreUrl }}"
+                    target="_blank"
+                    rel="noopener nofollow"
+                >
+                    Stream {{ $displayTitle }} on Digital Store
+                </a>
+            </div>
+        @endif-->
+        
+        <br>
 
         <section class="tb-music-detail-section" id="album-tracklist">
             <h2 class="tb-music-detail-heading">
@@ -234,29 +398,39 @@
                     <span class="tb-album-detail-track-number">
                         {{ $loop->iteration }}.
                     </span>
-
+            
+                    <span class="tb-album-tracklist-coverart">
+                        <span
+                            class="tb-album-tracklist-placeholder"
+                            aria-hidden="true"
+                        >TB</span>
+            
+                        @if ($coverUrl !== '')
+                            <img
+                                src="{{ $coverUrl }}"
+                                alt="{{ $song->artist_name ?? $artistName }} - {{ $song->track_title }} cover art"
+                                loading="lazy"
+                                onerror="this.remove()"
+                            >
+                        @endif
+                    </span>
+            
                     <span class="tb-album-detail-track-info">
-                        <strong>
-                            {{ $song->track_title }}
-                        </strong>
-
+                        <strong>{{ $song->track_title }}</strong>
+            
                         @if (filled($song->featuring))
                             <small>
                                 <b>feat. {{ $song->featuring }}</b>
                             </small>
                         @endif
-
-                        <small>Tap to Stream</small>
+            
+                        <small>Tap to Discover</small>
                     </span>
-
-                    
-
+            
                     <span
                         class="tb-album-detail-track-arrow"
                         aria-hidden="true"
-                    >
-                        →
-                    </span>
+                    >→</span>
                 </a>
             @empty
                 <p class="tb-album-detail-empty">
@@ -271,7 +445,7 @@
 
     <section class="tb-share-card">
         <p class="tb-share-heading">
-            🔗 Share {{ $displayTitle }} with others on
+            Share {{ $displayTitle }} with others on
         </p>
 
         <div class="tb-share-row">
@@ -286,7 +460,7 @@
                 <a class="a2a_button_x"></a>
                 <a class="a2a_button_email"></a>
                 <a class="a2a_button_pinterest"></a>
-                <a class="a2a_button_linkedin"></a>
+                <a class="a2a_button_telegram"></a>
                 <a class="a2a_button_whatsapp"></a>
             </div>
 
@@ -298,40 +472,64 @@
         @if ($otherAlbums->isNotEmpty())
             <section class="tb-music-detail-discovery">
                 <h2 class="tb-music-detail-heading">
-                    More Albums by {{ $artistName }}
+                    More Albums and EPs by {{ $artistName }}
                 </h2>
-
+        
                 <div class="tb-music-detail-discovery-list">
                     @foreach ($otherAlbums as $otherAlbum)
                         @php
+                            $otherTitle = $artistName . ' - ' . $otherAlbum->title;
+        
                             $otherSlug = \Illuminate\Support\Str::slug(
                                 $artistName . ' ' . $otherAlbum->title
                             );
+        
+                            $otherCover = trim((string) ($otherAlbum->cover_url ?? ''));
+        
+                            if ($otherCover === '') {
+                                $otherCoverUrl = '';
+                            } elseif (preg_match('~^https?://~i', $otherCover)) {
+                                $otherCoverUrl = $otherCover;
+                            } else {
+                                $otherCoverPath = ltrim($otherCover, '/');
+        
+                                $otherCoverUrl = asset(
+                                    str_starts_with($otherCoverPath, 'images/')
+                                        ? $otherCoverPath
+                                        : 'images/' . $otherCoverPath
+                                );
+                            }
                         @endphp
-
+        
                         <a
+                            class="tb-album-related-link"
                             href="{{ route('albums.show', [
                                 $otherAlbum->id,
                                 $otherSlug,
                             ]) }}"
                         >
-                            <span
-                                class="tb-music-detail-icon"
-                                aria-hidden="true"
-                            >
-                                ♫
+                            <span class="tb-album-related-coverart">
+                                <span
+                                    class="tb-album-related-placeholder"
+                                    aria-hidden="true"
+                                >TB</span>
+        
+                                @if ($otherCoverUrl !== '')
+                                    <img
+                                        src="{{ $otherCoverUrl }}"
+                                        alt="{{ $otherTitle }} album cover"
+                                        loading="lazy"
+                                        onerror="this.remove()"
+                                    >
+                                @endif
                             </span>
-
+        
                             <span class="tb-music-detail-discovery-text">
-                                <strong>
-                                    {{ $artistName }} -
-                                    {{ $otherAlbum->title }}
-                                </strong>
-
+                                <strong>{{ $otherTitle }}</strong>
+        
                                 @if (filled($otherAlbum->released_year))
                                     <small>
-                                        Released in
-                                        {{ $otherAlbum->released_year }}
+                                        Released in {{ $otherAlbum->released_year }}
                                     </small>
                                 @endif
                             </span>
@@ -343,7 +541,7 @@
 
         <p class="tb-home-view-all">
             <a href="{{ route('albums.index') }}">
-                Browse All Albums →
+                Browse All Albums on TrendyBeatz.com
             </a>
         </p>
     </div>

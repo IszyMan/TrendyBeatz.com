@@ -62,8 +62,8 @@
 
                     <span class="tb-home-song-actions">
                         <span class="tb-home-discover">Discover</span>
-                        <span class="tb-home-action-divider">|</span>
-                        <span class="tb-home-stream">Stream</span>
+                        <!--<span class="tb-home-action-divider">|</span>-->
+                        <!--<span class="tb-home-stream">Stream</span>-->
                     </span>
                 </span>
             </a>

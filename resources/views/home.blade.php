@@ -20,6 +20,37 @@
             {{ now()->format('M d, Y') }}
         </time>
     </p>
+    
+    <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840"
+     crossorigin="anonymous"></script>
+<!-- TB Auto Ads Size -->
+<!--<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6353967042876840"
+     data-ad-slot="4526497895"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->
+
+  <!--  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840"
+     crossorigin="anonymous"></script>
+     
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840"
+     crossorigin="anonymous"></script>
+<!-- TB Square 1 -->
+<!--<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6353967042876840"
+     data-ad-slot="7341066793"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->
+
+<div id="AADIV28"></div><script>/* MPU fixed size */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV28"+String.fromCharCode(38)+"f=28"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
 
     @include('partials.home.songs', [
         'id' => 'song-of-the-day',
@@ -40,6 +71,7 @@
     @include('partials.home.blogs', [
         'id' => 'latest-blog-news',
         'heading' => 'Latest Blog & News',
+        'placeholder' => 'TrendyNews',
         'items' => $news,
         'more' => route('blogs.index'),
     ])
@@ -117,6 +149,8 @@
     @include('partials.home.blogs', [
         'id' => 'music-reviews',
         'heading' => 'Music Reviews & News',
+        'badge' => 'Music Reviews',
+        'placeholder' => 'TrendyReviews',
         'items' => $reviews,
         'more' => route('blogs.index'),
     ])

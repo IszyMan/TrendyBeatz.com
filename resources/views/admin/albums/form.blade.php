@@ -25,6 +25,29 @@
         </p>
     @endif
 
+    @if (!$editing)
+        <label class="admin-field">
+            Album ID (optional)
+
+            <input
+                type="number"
+                name="album_id"
+                min="1"
+                step="1"
+                value="{{ old('album_id') }}"
+                placeholder="Leave blank for automatic ID"
+            >
+
+            <small>
+                Enter an unused ID, or leave blank to assign one automatically.
+            </small>
+
+            @error('album_id')
+                <small style="color: #b91c1c;">{{ $message }}</small>
+            @enderror
+        </label>
+    @endif
+
    <!-- <label class="admin-field admin-field-wide">
         Search artists
 
@@ -114,6 +137,22 @@
             rows="8"
         >{{ old('description', $album->description ?? '') }}</textarea>
     </label>
+    
+    <label class="admin-field admin-field-wide">
+        Digital Store URL
+    
+        <input
+            type="url"
+            name="buy_song"
+            maxlength="2048"
+            value="{{ old('buy_song', $album->buy_song ?? '') }}"
+            placeholder="https://..."
+        >
+    
+        @error('buy_song')
+            <small style="color: #b91c1c;">{{ $message }}</small>
+        @enderror
+    </label>
 
     <label class="admin-field admin-field-wide">
         Album cover
@@ -130,6 +169,46 @@
             </small>
         @endif
     </label>
+
+    <label class="admin-field admin-field-wide">
+       <span style="color:red"> COPYRIGHT PERMISSION IMAGE</span>
+
+        <input
+            type="file"
+            name="copyright_image"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <small>
+            Optional. JPG, PNG or WebP.
+            Without a permission image, the Fair Use notice is displayed.
+        </small>
+
+        @error('copyright_image')
+            <span style="color: #b91c1c;">{{ $message }}</span>
+        @enderror
+    </label>
+
+    @if ($editing && filled($album->copyright_image ?? null))
+        <div class="admin-field admin-field-wide">
+            <img
+                src="{{ asset('images/copyright/' . basename($album->copyright_image)) }}"
+                alt="Current copyright permission"
+                style="display: block; max-width: 220px; max-height: 220px; object-fit: contain;"
+            >
+        </div>
+
+        <label class="admin-field admin-field-wide">
+            <input
+                type="checkbox"
+                name="remove_copyright_image"
+                value="1"
+                @checked(old('remove_copyright_image'))
+            >
+
+            Remove this permission image and use the Fair Use notice
+        </label>
+    @endif
 
     <input type="hidden" name="IsPublished" value="NO">
 

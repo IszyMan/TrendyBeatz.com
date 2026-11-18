@@ -12,11 +12,11 @@
         $featuring !== ''
         && !preg_match('/\b(?:ft|feat|featuring)\.?\s/i', $trackTitle)
     ) {
-        $displayTitle .= ' feat. ' . $featuring;
+        $displayTitle .= ' ft. ' . $featuring;
         $keywordTitle .= ' feat. ' . $featuring;
     }
 
-    $pageTitle = $displayTitle . ' | Download Video MP4 » TrendyBeatz';
+    $pageTitle = $displayTitle . ' | Watch Video » TrendyBeatz';
 
     $metaKeywords = implode(', ', [
         $keywordTitle . ' video',
@@ -37,7 +37,7 @@
         ->implode(' ');
 
     if ($description === '') {
-        $description = 'Watch and download ' . $displayTitle
+        $description = 'Discover and Watch ' . $displayTitle
             . ' music video on TrendyBeatz.';
     }
 
@@ -99,13 +99,40 @@
          */
         $youtubeEmbed = null;
 
-        if (preg_match(
-            '~(?:youtube\.com/(?:watch\?v=|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})~i',
-            (string) $video->scriptUrl,
-            $youtubeMatch
-        )) {
-            $youtubeEmbed = 'https://www.youtube-nocookie.com/embed/'
-                . $youtubeMatch[1];
+        foreach ([
+            $video->youtube_embed_url ?? '',
+            $video->scriptUrl ?? '',
+        ] as $youtubeValue) {
+            $youtubeValue = html_entity_decode(
+                (string) $youtubeValue,
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8'
+            );
+        
+            if (preg_match(
+                '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^"\s<>]*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])~i',
+                $youtubeValue,
+                $youtubeMatch
+            )) {
+                $youtubeEmbed = 'https://www.youtube-nocookie.com/embed/'
+                    . $youtubeMatch[1];
+        
+                break;
+            }
+        }
+        
+        
+        $digitalStoreUrl = trim((string) ($video->buy_song ?? ''));
+
+        if (
+            !filter_var($digitalStoreUrl, FILTER_VALIDATE_URL)
+            || !in_array(
+                strtolower((string) parse_url($digitalStoreUrl, PHP_URL_SCHEME)),
+                ['http', 'https'],
+                true
+            )
+        ) {
+            $digitalStoreUrl = null;
         }
 
         $videoLink = function ($item) use ($video): string {
@@ -126,7 +153,7 @@
     {{-- Main video panel --}}
     <article class="tb-music-detail tb-music-detail-primary tb-video-detail">
         <header class="tb-music-detail-header">
-            <h1>{{ $displayTitle }} </h1>
+            <h1>{{ $displayTitle }} Video</h1>
 
             <div class="tb-music-detail-cover">
                 <span class="tb-music-detail-placeholder" aria-hidden="true">
@@ -255,6 +282,103 @@
                         </a>
                     </p>
                 @endif
+
+
+                @php
+                    $copyrightFilename = basename(
+                        trim((string) ($video->copyright_image ?? ''))
+                    );
+
+                    $hasCopyrightPermission = $copyrightFilename !== '';
+
+                    $copyrightLabel = $hasCopyrightPermission
+                        ? 'Direct Copyright Permission'
+                        : 'Fair Use';
+
+                    $copyrightImageUrl = $hasCopyrightPermission
+                        ? asset('images/copyright/' . $copyrightFilename)
+                        : null;
+                @endphp
+
+                <p class="tb-copyright-row">
+                    <strong>Copyright License:</strong>
+
+                    <button
+                        type="button"
+                        class="tb-copyright-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        {{ $copyrightLabel }}
+                    </button>
+                </p>
+
+                <dialog
+                    id="tb-copyright-dialog"
+                    class="tb-copyright-dialog{{ $hasCopyrightPermission ? '' : ' tb-copyright-dialog--fair-use' }}"
+                    aria-labelledby="tb-copyright-title"
+                >
+                    <div class="tb-copyright-header">
+                        <h2 id="tb-copyright-title">
+                            {{ $copyrightLabel }}
+                        </h2>
+
+                        <button
+                            type="button"
+                            class="tb-copyright-close"
+                            data-copyright-close
+                            aria-label="Close copyright notice"
+                            autofocus
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="tb-copyright-body">
+                        @if ($hasCopyrightPermission)
+                            <img
+                                class="tb-copyright-image"
+                                src="{{ $copyrightImageUrl }}"
+                                alt="{{ $copyrightLabel }} notice for {{ $displayTitle }}"
+                            >
+
+                            <p class="tb-copyright-image-error" hidden>
+                                The notice image is currently unavailable.
+                            </p>
+                        @else
+                            <div class="tb-copyright-fair-use">
+                                <p>
+                                    <strong>Fair Use Doctrine</strong>
+                                </p>
+
+                                <p>
+                                    This Music News Post is covered under the Doctrine of Fair Use and Implied Permission. This post is a music news publication made to promote and announce the new Music video release <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>. This post promotes the artistic craft of the artists and is in full compliance with copyright Laws. This post contains Public Embeds and Links to only Licensed Streaming Platforms like Apple Music, YouTube, Spotify and Audiomack for our users to navigate and legally listen and stream the songs. No part of this publication hinders or hampers the revenue of the artists as all streams and revenues from the links embedded on this page go directly to the copyright holders via the Licensed Streaming Platforms. The video file of this music is NOT Stored on our server, we DON'T provide or allow the video file of this video for download, we only link to the Legal Pages on Licensed streaming platforms which is in line with the "server test" affirmed as "No copyright infringement" by the Court in Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007). The Court already established in  Hunley v. Instagram, LLC (73 F.4th 1060) and Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007) that "Embedding" of copyrighted materials from Licensed platforms do not amount to copyright infringement. 
+                                    <!--<strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>.
+                                    All copyrights in this video, its sound recording
+                                    and associated artwork belong to their respective
+                                    copyright holders.-->
+                                </p>
+
+                                <!--<p>
+                                    TrendyBeatz presents this page for music discovery,
+                                    information and commentary. No ownership of the
+                                    video or its associated materials is claimed.
+                                </p> -->                          
+
+                            
+
+                            </div>
+
+                        <div class="tb-copyright-dmca">
+                            Do you want a DMCA removal? Send a removal email to
+                            <a href="mailto:info@trendybeatz.com">
+                                dmca@trendybeatz.com
+                            </a>.
+                            </div>
+                        @endif
+                    </div>
+                </dialog>
             </div>
         </section>
 
@@ -278,47 +402,102 @@
 
                     @foreach ([$video->TrackInfo, $video->trackinfo1, $video->trackinfo2] as $paragraph)
                         @if (filled($paragraph))
-                            <p>{{ strip_tags($paragraph) }}</p>
+                            @php
+                                $text = preg_replace(
+                                    '/<br\s*\/?>/i',
+                                    "\n",
+                                    (string) $paragraph
+                                );
+                    
+                                $text = trim(strip_tags($text));
+                            @endphp
+                    
+                            <p>{!! nl2br(e($text)) !!}</p>
                         @endif
                     @endforeach
+                    
+                    <!--<p class="tb-artist-discovery-note">
+                        <em>
+                            Discover Latest {{ $artistName }} Videos, Songs/Music &amp; Albums/EP's right here On TrendyBeatz.
+                        </em>
+                    </p>-->
                 </div>
             </section>
         @endif
+        
+        <!--<div class="tb-green-button-group">
+        <a
+            class="tb-green-button"
+            href="https://t.me/+TodwxcYXdmu-P5Mh"
+            target="_blank"
+            rel="nofollow"
+        >
+            Join Our Telegram Group For Latest Music
+        </a>
+    
+        <a
+            class="tb-green-button"
+            href="https://trendybeatz.com/blog/why-you-should-stop-downloading-music-and-start-streaming-instead"
+            target="_blank"
+        >
+            Read: Why You Should Stop Downloading Music and Start Streaming Instead
+        </a>
+    </div>-->
 
-        @if ($youtubeEmbed || $videoUrl)
+        @if ($youtubeEmbed)
             <section class="tb-music-detail-listening">
-                <h2>Watch {{ $displayTitle }}</h2>
-
-                @if ($youtubeEmbed)
-                    <div class="tb-music-detail-youtube">
-                        <iframe
-                            src="{{ $youtubeEmbed }}"
-                            title="{{ $displayTitle }} video"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen
-                        ></iframe>
-                    </div>
-                @elseif ($videoUrl)
-                    <video
-                        class="tb-video-detail-player"
-                        controls
-                        preload="metadata"
-                        @if ($socialImage !== '') poster="{{ $socialImage }}" @endif
-                    >
-                        <source src="{{ $videoUrl }}">
-                        Your browser does not support video playback.
-                    </video>
-                @endif
-
-                @if ($videoUrl)
+                <h2>Legally Watch and Stream {{ $displayTitle }} on TrendyBeatz Below:</h2>
+        
+                <div class="tb-music-detail-youtube">
+                    <iframe
+                        src="{{ $youtubeEmbed }}"
+                        title="{{ $displayTitle }} video"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </section>
+        @endif
+        
+        
+        {{-- Digital store --}}
+            @if ($digitalStoreUrl)
+                <div class="tb-music-detail-digital">
                     <a
-                        class="tb-music-detail-download"
-                        href="{{ $videoUrl }}"
+                        class="tb-music-detail-store"
+                        href="{{ $digitalStoreUrl }}"
+                        target="_blank"
+                        rel="nofollow"
                     >
-                        Download {{ $displayTitle }} MP4
+                        Stream {{ $displayTitle }} on Digital Store
                     </a>
-                @endif
+                </div>
+            @endif
+        
+        
+        
+        
+        @if ($videoUrl)
+            <section class="tb-music-detail-listening">
+                <h2>Watch {{ $displayTitle }} Legally on TrendyBeatz Below:</h2>
+        
+                <video
+                    class="tb-video-detail-player"
+                    controls
+                    preload="metadata"
+                    @if ($socialImage !== '') poster="{{ $socialImage }}" @endif
+                >
+                    <source src="{{ $videoUrl }}">
+                    Your browser does not support video playback.
+                </video>
+        
+                <a
+                    class="tb-music-detail-download"
+                    href="{{ $videoUrl }}"
+                >
+                    Download {{ $displayTitle }} Video mp4 Legally
+                </a>
             </section>
         @endif
     </article>
@@ -342,7 +521,7 @@
                 <a class="a2a_button_x"></a>
                 <a class="a2a_button_email"></a>
                 <a class="a2a_button_pinterest"></a>
-                <a class="a2a_button_linkedin"></a>
+                <a class="a2a_button_telegram"></a>
                 <a class="a2a_button_whatsapp"></a>
             </div>
 
@@ -355,7 +534,7 @@
         @if ($otherVideos->isNotEmpty())
             <section class="tb-music-detail-discovery">
                 <h2 class="tb-music-detail-heading">
-                    Discover &amp; Watch {{ $artistName }} Other Videos
+                    Discover {{ $artistName }} Other Videos
                 </h2>
 
                 <div class="tb-music-detail-discovery-list">
@@ -380,7 +559,7 @@
                                 </span>
 
                                 <small>
-                                    Tap to watch                                    
+                                    Tap to Discover                                    
                                 </small>
                             </span>
                         </a>
@@ -392,7 +571,7 @@
         @if ($artistSongs->isNotEmpty())
             <section class="tb-music-detail-discovery">
                 <h2 class="tb-music-detail-heading">
-                    Discover &amp; Stream {{ $artistName }} Songs
+                    Discover {{ $artistName }} Other Songs
                 </h2>
 
                 <div class="tb-music-detail-discovery-list">
@@ -413,7 +592,7 @@
                                     </span>
                                 @endif
 
-                                <small>Tap to Stream</small>
+                                <small>Tap to Discover</small>
                             </span>
                         </a>
                     @endforeach
@@ -432,7 +611,7 @@
 
         <section class="tb-music-detail-discovery">
             <h2 class="tb-music-detail-heading">
-                Discover Latest Music MP3 &amp; Videos
+                Discover Latest Music &amp; Videos
             </h2>
 
             <div class="tb-music-detail-discovery-list">
@@ -454,7 +633,7 @@
                                     @endif
                             </span>
 
-                            <small>Tap to Stream</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach
@@ -478,7 +657,7 @@
                                       <b>  feat. {{ $item->Featuring }}</b>
                                     @endif
                             </span>
-                            <small>Tap to Watch</small>
+                            <small>Tap to Discover</small>
                         </span>
                     </a>
                 @endforeach

@@ -45,4 +45,9 @@ class StaticPageController extends Controller
     {
         return view('pages.dmca');
     }
+    
+    public function copyrightLicensing(): View
+    {
+        return view('pages.copyright-licensing');
+    }
 }

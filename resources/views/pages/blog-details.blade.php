@@ -15,9 +15,11 @@
         ));
     };
 
+    $hideDescriptionFromSource = (int) ($post->hide_from_source ?? 0) === 1;
+
     $pageDescription = collect([
         $post->intro ?? '',
-        $post->description ?? '',
+        $hideDescriptionFromSource ? '' : ($post->description ?? ''),
     ])
         ->map($cleanMetaText)
         ->filter(fn ($text) => $text !== '')
@@ -49,30 +51,50 @@
 
     $cover = trim((string) ($post->photo ?? ''));
 
-    if ($cover === '') {
-        $socialImage = '';
-    } elseif (preg_match('~^https?://~i', $cover)) {
-        $socialImage = $cover;
-    } else {
-        $coverPath = ltrim($cover, '/');
+    $socialImage = '';
+    $socialImageSize = null;
 
-        $socialImage = asset(
-            str_starts_with($coverPath, 'images/blog/')
+    if ($cover !== '') {
+        if (preg_match('~^https?://~i', $cover)) {
+            $socialImage = $cover;
+        } else {
+            $coverPath = ltrim($cover, '/');
+
+            $coverPath = str_starts_with($coverPath, 'images/blog/')
                 ? $coverPath
-                : 'images/blog/' . basename($coverPath)
-        );
+                : 'images/blog/' . basename($coverPath);
+
+            $socialImage = asset($coverPath);
+
+            $localCoverPath = public_path($coverPath);
+
+            if (is_file($localCoverPath)) {
+                $socialImageSize = @getimagesize($localCoverPath);
+            }
+        }
     }
 @endphp
+
+    
+
+
 
 @section('title', $pageTitle)
 @section('meta_description', $pageDescription)
 @section('meta_keywords', $metaKeywords)
 @section('canonical', $canonicalUrl)
+
+@section('social_type', 'article')
 @section('social_title', $post->title)
 @section('social_description', $pageDescription)
 
 @if ($socialImage !== '')
     @section('social_image', $socialImage)
+
+    @if ($socialImageSize)
+        @section('social_image_width', (string) $socialImageSize[0])
+        @section('social_image_height', (string) $socialImageSize[1])
+    @endif
 @endif
 
 
@@ -98,11 +120,6 @@
             ?? 'tb-blog-news';
     
         
-
-        $lastUpdated = filled($post->created_at)
-            ? \Illuminate\Support\Carbon::parse($post->created_at)
-            : null;    
-
         $imageUrl = function ($value) {
             $image = trim((string) $value);
 
@@ -200,17 +217,19 @@
         <nav class="tb-article-breadcrumbs" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Home</a>
             <span aria-hidden="true">→</span>
-
+        
             <a href="{{ route('blogs.index') }}">Blog</a>
-            <span aria-hidden="true">→</span>
-
+        
             @if ($post->category_slug)
+                <span aria-hidden="true">→</span>
+        
                 <a href="{{ route('blogs.category', $post->category_slug) }}">
                     {{ $post->category_name }}
                 </a>
-                <span aria-hidden="true">→</span>
             @endif
-
+        
+            <span class="tb-article-title-separator" aria-hidden="true">→</span>
+        
             <span aria-current="page">
                 {{ $post->title }}
             </span>
@@ -242,11 +261,13 @@
                 <span class="tb-article-placeholder" aria-hidden="true">
                     TrendyBlog
                 </span>
-
-                @if ($socialImage !== '')
+            
+                @if (filled($socialImage))
                     <img
                         src="{{ $socialImage }}"
                         alt="{{ $post->title }}"
+                        style="opacity: 0;"
+                        onload="this.previousElementSibling.hidden = true; this.parentElement.classList.add('has-image'); this.style.opacity = '1';"
                         onerror="this.remove()"
                     >
                 @endif
@@ -297,14 +318,14 @@
                     {{ $commentCount === 1 ? 'comment' : 'comments' }}
                 </span>
 
-                @if ($lastUpdated)
+              
                     <span class="tb-article-meta-item tb-article-meta-updated">
                         Last updated:
-                        <time datetime="{{ $lastUpdated->toIso8601String() }}">
-                            {{ $lastUpdated->format('d M Y') }}
+                        <time datetime="{{ now()->toDateString() }}">
+                            {{ now()->format('M d, Y') }}
                         </time>
                     </span>
-                @endif
+              
             </div>
 
             <h1>{{ $post->title }}</h1>
@@ -334,24 +355,37 @@
                                 </figure>
                             @endif
                         @else
-                            @php
-                                $paragraphs = preg_split(
-                                    '/\R\s*\R/',
-                                    trim(strip_tags((string) $value))
-                                );
-                            @endphp
-
-                            @foreach ($paragraphs as $paragraph)
-                                @if (trim($paragraph) !== '')
-                                    <p>{{ trim($paragraph) }}</p>
-                                @endif
-                            @endforeach
+                            @if ($loop->first && $hideDescriptionFromSource)
+                                <div
+                                    class="tb-article-rich-text"
+                                    data-blog-description
+                                    aria-busy="true"
+                                >
+                                    <p role="status">Loading...</p>
+                                </div>                                
+                            @else
+                                <div class="tb-article-rich-text">
+                                    {!! $value !!}
+                                </div>
+                            @endif
                         @endif
                     @endif
                 @endforeach
 
 
             </div>
+            
+            @if (filled($post->script_url ?? ''))
+                <div class="tb-blog-embed">
+                    {!! $post->script_url !!}
+                </div>
+            @endif
+            
+            @if (filled($post->script_url2 ?? ''))
+                <div class="tb-blog-embed">
+                    {!! $post->script_url2 !!}
+                </div>
+            @endif
 
             <p class="tb-article-source">
                 <strong>Source:</strong>
@@ -364,7 +398,7 @@
 
     <section class="tb-share-card">
         <p class="tb-share-heading">
-            🔗 Share {{ $post->title }} Article with others on
+            🔗 Share this Article with others on
         </p>
 
         <div class="tb-share-row">
@@ -379,7 +413,7 @@
                 <a class="a2a_button_x"></a>
                 <a class="a2a_button_email"></a>
                 <a class="a2a_button_pinterest"></a>
-                <a class="a2a_button_linkedin"></a>
+                <a class="a2a_button_telegram"></a>
                 <a class="a2a_button_whatsapp"></a>
             </div>
 
@@ -565,4 +599,62 @@
         'postId' => $post->id,
         'postTitle' => $post->title,
     ])
+
+
+    <script>
+        (() => {
+            const container = document.querySelector('[data-blog-description]');
+
+            if (!container) return;
+
+            async function loadDescription() {
+                container.setAttribute('aria-busy', 'true');
+                container.replaceChildren();
+
+                const status = document.createElement('p');
+                status.setAttribute('role', 'status');
+                status.textContent = 'Loading...';
+                container.appendChild(status);
+
+                try {
+                    const response = await fetch(window.location.pathname, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        cache: 'no-store',
+                        headers: {
+                            'Accept': 'text/html',
+                            'X-CSRF-TOKEN': @json(csrf_token()),
+                        },
+                        signal: AbortSignal.timeout(15000),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Description could not be loaded.');
+                    }
+
+                    const html = await response.text();
+
+                    // Render the saved rich text, as the existing Blade does.
+                    container.innerHTML = html;
+                } catch (error) {
+                    container.replaceChildren();
+
+                    const message = document.createElement('p');
+                    message.setAttribute('role', 'status');
+                    message.textContent = 'The article could not be loaded.';
+
+                    const retry = document.createElement('button');
+                    retry.type = 'button';
+                    retry.textContent = 'Try again';
+                    retry.addEventListener('click', loadDescription);
+
+                    container.append(message, retry);
+                } finally {
+                    container.setAttribute('aria-busy', 'false');
+                }
+            }
+
+            loadDescription();
+        })();
+    </script>
 @endsection

@@ -6,12 +6,12 @@
         'Wizkid', 'Phyno', 'Olamide', 'Omah Lay',
         'Wande Coal', 'Tiwa Savage', 'Patoranking',
         'Mr Eazi', 'Bella Shmurda', 'Zinoleesky',
-        'Shallipopi', 'Fola',
+        'Shallipopi', 'Fola', 'Peruzzi',
     ];
 
     $topArtistes = [
         'Adekunle Gold', 'Ayo Maff', 'Famous Pluto', 'Jeriq',
-        'Ladipoe', 'Asake', 'Asa', 'Mavo',
+        'Ladipoe', 'Asake', 'Asa', 'Blaqbonez',
         'Buju BNXN', 'Odumodublvck', 'Timaya', 'DJ Tunez',
         'DJ Frenzy', 'Qing Madi', 'Ayra Starr', 'Yung6ix',
     ];
@@ -98,7 +98,8 @@
             'blog.id',
             'blog.slug',
             'blog.title',
-            'blog.intro'
+            'blog.intro',
+            'blog.photo'
         )
         ->where('blog.Is_published', 1)
         ->whereNotNull('blog.slug')
@@ -107,6 +108,103 @@
         ->limit(6)
         ->get();
 @endphp
+
+
+
+<section class="aside-panel tb-official-correspondence">
+    <div class="tb-official-heading">
+        <span class="tb-official-kicker">GET IN TOUCH</span>
+        <h2>Official Correspondence</h2>
+        <p>
+            Contact the appropriate TrendyBeatz team directly for faster assistance.
+        </p>
+    </div>
+
+    <div class="tb-correspondence-list">
+
+        <a class="tb-correspondence-item" href="mailto:info@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>✉</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>General Inquiries</strong>
+                <span class="tb-correspondence-email">
+                    info@trendybeatz.com
+                </span>
+                <small>
+                    General inquiries, adverts, contacts and other related matters.
+                </small>
+            </span>
+        </a>
+
+        <a class="tb-correspondence-item" href="mailto:promotions@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>♪</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>Music Promotion</strong>
+                <span class="tb-correspondence-email">
+                    promotions@trendybeatz.com
+                </span>
+                <small>
+                    Music promotion submissions by artists, labels and official copyright holders.
+                </small>
+            </span>
+        </a>
+
+        <a class="tb-correspondence-item" href="mailto:copyright@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>©</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>Copyright Management</strong>
+                <span class="tb-correspondence-email">
+                    copyright@trendybeatz.com
+                </span>
+                <small>
+                    Copyright management, inquiries, grants and revocations by copyright holders, labels and artists.
+                </small>
+            </span>
+        </a>
+
+        <a class="tb-correspondence-item" href="mailto:dmca@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>!</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>DMCA Removal Requests</strong>
+                <span class="tb-correspondence-email">
+                    dmca@trendybeatz.com
+                </span>
+                <small>
+                    DMCA removal requests. The DMCA team handles valid removal requests 24/7.
+                </small>
+            </span>
+        </a>
+
+        <a class="tb-correspondence-item" href="mailto:partnerships@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>↗</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>Partnerships</strong>
+                <span class="tb-correspondence-email">
+                    partnerships@trendybeatz.com
+                </span>
+                <small>
+                    All partnership inquiries.
+                </small>
+            </span>
+        </a>
+
+    </div>
+</section>
+
 
 <section class="aside-panel aside-top-pages">
     <h2 class="aside-title">OUR TOP PAGES</h2>
@@ -188,8 +286,18 @@
             class="album-card aside-media-card"
             href="{{ \App\Support\AlbumUrl::detail($album) }}"
         >
-            <span class="aside-image-placeholder" aria-hidden="true">
-                <span>TB</span>
+            <span class="aside-album-image">
+                <span class="aside-album-fallback" aria-hidden="true">TB</span>
+            
+                @if (filled($album->cover_url))
+                    <img
+                        src="{{ asset('images/' . basename($album->cover_url)) }}"
+                        alt="{{ $album->artist_name }} - {{ $album->title }} cover"
+                        loading="lazy"
+                        onload="this.previousElementSibling.hidden = true; this.style.opacity = '1';"
+                        onerror="this.remove()"
+                    >
+                @endif
             </span>
 
             <span class="aside-media-details">
@@ -223,8 +331,18 @@
             class="album-card aside-media-card"
             href="{{ \App\Support\MusicUrl::detail($song) }}"
         >
-            <span class="aside-image-placeholder" aria-hidden="true">
-                <span>TB</span>
+            <span class="aside-album-image">
+                <span class="aside-album-fallback" aria-hidden="true">TB</span>
+
+                @if (filled($song->cover_url ?? null))
+                    <img
+                        src="{{ asset('images/' . basename($song->cover_url)) }}"
+                        alt="{{ $song->artist_name }} - {{ $song->track_title }} cover"
+                        loading="lazy"
+                        onload="this.previousElementSibling.hidden = true; this.style.opacity = '1';"
+                        onerror="this.remove()"
+                    >
+                @endif
             </span>
 
             <span class="aside-media-details">
@@ -258,8 +376,18 @@
             class="album-card aside-media-card"
             href="{{ route('blogs.show', ['slug' => $blog->slug]) }}"
         >
-            <span class="aside-image-placeholder" aria-hidden="true">
-                <span>TB</span>
+            <span class="aside-album-image">
+                <span class="aside-album-fallback" aria-hidden="true">TB</span>
+
+                @if (filled($blog->photo ?? null))
+                    <img
+                        src="{{ asset('images/blog/' . basename($blog->photo)) }}"
+                        alt="{{ $blog->title }}"
+                        loading="lazy"
+                        onload="this.previousElementSibling.hidden = true; this.style.opacity = '1';"
+                        onerror="this.remove()"
+                    >
+                @endif
             </span>
 
             <span class="aside-media-details">
@@ -293,30 +421,79 @@
 <section class="aside-panel aside-social">
     <h2 class="aside-title">TrendyBeatz Social Media</h2>
 
-    <a
-        class="aside-link"
-        href="https://facebook.com/Trendybeatzmedia"
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-    >
-        TrendyBeatz Official Facebook Page
-    </a>
+    <div class="tb-green-button-group">
+        <a
+            class="tb-green-button"
+            href="https://facebook.com/Trendybeatzmedia"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Official Facebook Page
+        </a>
 
-    <a
-        class="aside-link"
-        href="https://www.instagram.com/trendybeatzmedia/"
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-    >
-        TrendyBeatz Official Instagram Page
-    </a>
+        <a
+            class="tb-green-button"
+            href="https://www.instagram.com/trendybeatzmedia/"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Official Instagram Page
+        </a>
 
-    <a
-        class="aside-link"
-        href="https://twitter.com/trendybeatzng"
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-    >
-        TrendyBeatz Official Twitter Page
-    </a>
+        <a
+            class="tb-green-button"
+            href="https://twitter.com/trendybeatzng"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Official Twitter Page
+        </a>
+        
+        <a
+            class="tb-green-button"
+            href="https://ipcmap.com/trendybeatz"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Official ipcMap Page
+        </a>
+        
+         <a
+            class="tb-green-button"
+            href="https://wa.me/2349076131844"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Business WhatsApp 
+        </a>
+
+        <a
+            class="tb-green-button"
+            href="https://wa.me/2347067455144"
+            target="_blank"
+            rel="nofollow"
+        >
+            TrendyBeatz Business WhatsApp 2
+        </a>
+         <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840" crossorigin="anonymous"></script>
+        <!-- /21837241057/2 -->
+        <!--<div id='div-gpt-ad-1792627164871-0' style='min-width: 300px; min-height: 250px;'>
+          <script>
+            googletag.cmd.push(function() { googletag.display('div-gpt-ad-1792627164871-0'); });
+          </script>
+        </div>-->
+        
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840"
+             crossorigin="anonymous"></script>
+        <!-- TB Auto Ads Size -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6353967042876840"
+             data-ad-slot="4526497895"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </section>

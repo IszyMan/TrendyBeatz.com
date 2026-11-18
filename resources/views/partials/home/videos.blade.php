@@ -42,9 +42,9 @@
                         >
                     @endif
 
-                    <span class="tb-home-video-play" aria-hidden="true">
+                    <!--<span class="tb-home-video-play" aria-hidden="true">
                         ▶
-                    </span>
+                    </span>-->
                 </span>
 
                 <span class="tb-home-song-info">
@@ -66,8 +66,8 @@
 
                     <span class="tb-home-song-actions">
                         <span class="tb-home-discover">Discover</span>
-                        <span>|</span>
-                        <span class="tb-home-stream">Watch</span>
+                        <!--<span>|</span>
+                        <span class="tb-home-stream">Watch</span>-->
                     </span>
                 </span>
             </a>

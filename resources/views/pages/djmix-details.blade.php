@@ -8,17 +8,18 @@
     $metaDjName = trim((string) ($mix->dj_name ?: 'TrendyBeatz DJ'));
     $metaMixTitle = trim((string) $mix->mix_title);
 
-    $pageTitle = 'Download Mix: '
+    $pageTitle = 'Stream Mix: '
         . $metaDjName
         . ' - '
         . $metaMixTitle
-        . ' Mix';
+        . 'Mix | Legal Download';
+        
 
     $descriptionText = trim(strip_tags(
         (string) ($mix->details ?: $mix->description1 ?: '')
     ));
 
-    $pageDescription = 'Download '
+    $pageDescription = 'Stream '
         . $metaDjName
         . ' '
         . $metaMixTitle
@@ -97,7 +98,7 @@
             $coverUrl = asset(
                 str_starts_with($coverPath, 'images/')
                     ? $coverPath
-                    : 'images/dj/' . basename($coverPath)
+                    : 'images/' . basename($coverPath)
             );
         }
 
@@ -110,6 +111,17 @@
         } else {
             $trackUrl = asset(ltrim($track, '/'));
         }
+        
+        
+        $backCover = trim((string) ($mix->back_cover ?? ''));
+
+        if ($backCover === '') {
+            $backCoverUrl = null;
+        } elseif (preg_match('~^https?://~i', $backCover)) {
+            $backCoverUrl = $backCover;
+        } else {
+            $backCoverUrl = asset('images/' . basename($backCover));
+        }
 
         $currentDate = now();
     @endphp
@@ -118,7 +130,7 @@
     <article class="tb-music-detail tb-music-detail-primary tb-mix-detail">
         <header class="tb-music-detail-header">
             <h1>
-                {{ $displayTitle }} | Download Mix MP3
+                {{ $displayTitle }} | Discover Mix
             </h1>
 
             <div class="tb-music-detail-cover tb-mix-detail-cover">
@@ -177,13 +189,13 @@
 
                 @if (filled($mix->released_year))
                     <p>
-                        <strong>Year:</strong>
+                        <strong>Recorded:</strong>
                         <a
                             class="tb-music-detail-green"
                             href="{{ route('mixes.year', $mix->released_year) }}"
                             style="text-decoration: none;"
                         >
-                            {{ $mix->released_year }}
+                            {{ $mix->released_year }} DJ Mix
                         </a>
                     </p>
                 @endif
@@ -198,34 +210,190 @@
                         Latest DJ Mix
                     </a>
                 </p>
+
+
+                @php
+                    $copyrightFilename = basename(
+                        trim((string) ($mix->copyright_image ?? ''))
+                    );
+
+                    $hasCopyrightPermission = $copyrightFilename !== '';
+
+                    $copyrightLabel = $hasCopyrightPermission
+                        ? 'Direct Copyright Permission'
+                        : 'Fair Use';
+
+                    $copyrightImageUrl = $hasCopyrightPermission
+                        ? asset('images/copyright/' . $copyrightFilename)
+                        : null;
+                @endphp
+
+                <p class="tb-copyright-row">
+                    <strong>Copyright License:</strong>
+
+                    <button
+                        type="button"
+                        class="tb-copyright-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        {{ $copyrightLabel }}
+                    </button>
+                </p>
+
+                <dialog
+                    id="tb-copyright-dialog"
+                    class="tb-copyright-dialog{{ $hasCopyrightPermission ? '' : ' tb-copyright-dialog--fair-use' }}"
+                    aria-labelledby="tb-copyright-title"
+                >
+                    <div class="tb-copyright-header">
+                        <h2 id="tb-copyright-title">
+                            {{ $copyrightLabel }}
+                        </h2>
+
+                        <button
+                            type="button"
+                            class="tb-copyright-close"
+                            data-copyright-close
+                            aria-label="Close copyright notice"
+                            autofocus
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="tb-copyright-body">
+                        @if ($hasCopyrightPermission)
+                            <img
+                                class="tb-copyright-image"
+                                src="{{ $copyrightImageUrl }}"
+                                alt="{{ $copyrightLabel }} notice for {{ $displayTitle }}"
+                            >
+
+                            <p class="tb-copyright-image-error" hidden>
+                                The notice image is currently unavailable.
+                            </p>
+                        @else
+                            <div class="tb-copyright-fair-use">
+                                <p>
+                                    <strong>Fair Use Doctrine</strong>
+                                </p>
+
+                                <p>
+                                    This DJ Mixtape News Post is covered under the Doctrine of Fair Use and Implied Permission. This post is a DJ Mixtape news publication made to promote and announce the new Music album release <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>. This post promotes the artistic craft of the artists and is in full compliance with copyright Laws. This post contains Public Embeds and Links to only Licensed Streaming Platforms like Apple Music, YouTube, Spotify and Audiomack for our users to navigate and legally listen and stream the songs. No part of this publication hinders or hampers the revenue of the artists as all streams and revenues from the links embedded on this page go directly to the copyright holders via the Licensed Streaming Platforms. The audio file of this music on this album is NOT Stored on our server, we only link to the Legal Pages on Licensed streaming platforms which is in line with the "server test" affirmed as "No copyright infringement" by the Court in Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007). The Court already established in  Hunley v. Instagram, LLC (73 F.4th 1060) and Perfect 10, Inc. v. Amazon.com, Inc. (508 F.3d 1146, 9th Cir. 2007) that "Embedding" of copyrighted materials from Licensed platforms do not amount to copyright infringement. 
+                                    <!--<strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>.
+                                    All copyrights in this mix, its individual tracks,
+                                    sound recordings and associated artwork belong
+                                    to their respective copyright holders.-->
+                                </p>
+
+                                <!--<p>
+                                    TrendyBeatz presents this page for music discovery,
+                                    information and commentary. No ownership of the
+                                    mix or its associated materials is claimed.
+                                </p>-->
+                            </div>
+
+                            <div class="tb-copyright-dmca">
+                                Do you want a DMCA removal? Send a removal email to
+                                <a href="mailto:DMCA@Trendybeatz.com">
+                                    dmca@trendybeatz.com
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                </dialog>
             </div>
         </section>
 
-        @if (
-            filled($mix->details)
-            || filled($mix->details2)
-            || filled($mix->description1)
-            || filled($mix->description2)
-        )
+        @php
+            $aboutParagraphs = collect([
+                $mix->introduction ?? '',
+                $mix->details ?? '',
+                $mix->details2 ?? '',
+                $mix->description1 ?? '',
+                $mix->description2 ?? '',
+            ])
+                ->map(fn ($text) => trim(strip_tags((string) $text)))
+                ->filter(fn ($text) => $text !== '');
+        @endphp
+        
+        @if ($aboutParagraphs->isNotEmpty())
             <section class="tb-music-detail-section">
                 <h2 class="tb-music-detail-heading">
                     About This DJ Mix
                 </h2>
-
+        
                 <div class="tb-music-detail-description">
-                    @foreach ([
-                        $mix->details,
-                        $mix->details2,
-                        $mix->description1,
-                        $mix->description2,
-                    ] as $paragraph)
-                        @if (filled($paragraph))
-                            <p>
-                                {{ trim(strip_tags((string) $paragraph)) }}
-                            </p>
-                        @endif
+                    @foreach ($aboutParagraphs as $paragraph)
+                        <p>{!! nl2br(e($paragraph)) !!}</p>
                     @endforeach
+                    
+                    
+                    <!--<p class="tb-artist-discovery-note">
+                        <em>
+                            Discover and Stream Latest {{ $djName }} Mixtapes here On TrendyBeatz.
+                        </em>
+                    </p>-->
                 </div>
+            </section>
+        @endif
+        
+      
+        
+        <!--<div class="tb-green-button-group">
+        <a
+            class="tb-green-button"
+            href="https://t.me/+TodwxcYXdmu-P5Mh"
+            target="_blank"
+            rel="nofollow"
+        >
+            Join Our Telegram Group For Latest Music
+        </a>
+    
+        <a
+            class="tb-green-button"
+            href="https://trendybeatz.com/blog/why-you-should-stop-downloading-music-and-start-streaming-instead"
+            target="_blank"
+        >
+            Read: Why You Should Stop Downloading Music and Start Streaming Instead
+        </a>
+    </div>-->
+    
+    
+    @if ($backCoverUrl)
+        <section class="tb-music-detail-section">
+            <h2 style="text-align:center">
+                Mixtape Back Cover
+            </h2>
+    
+            <div class="tb-music-detail-cover tb-mix-detail-cover">
+                <img
+                    src="{{ $backCoverUrl }}"
+                    alt="{{ $displayTitle }} back cover"
+                    loading="lazy"
+                    onerror="this.parentElement.remove()"
+                >
+            </div>
+        </section>
+    @endif
+        
+        @if (filled($mix->audiomack_embed_url ?? null))
+            <section class="tb-music-detail-section">
+                <h3 style="color:green; text-align:center">
+                    Stream {{ $displayTitle }} Legally on TrendyBeatz Below:
+                </h3>
+        
+                <iframe
+                    src="{{ $mix->audiomack_embed_url }}"
+                    title="{{ $displayTitle }} on Audiomack"
+                    width="100%"
+                    height="252"
+                    scrolling="no"
+                    loading="lazy"
+                    style="border: 0; display: block;"
+                ></iframe>
             </section>
         @endif
 
@@ -236,9 +404,8 @@
                 <div class="tb-music-detail-audio">
                     <p class="tb-music-copyright-notice">
                         <strong>Copyright Notice:</strong>
-                        This song and its audio materials were published upon
-                        express request and direct permission from the
-                        copyright holder.
+                        This DJ Mixtape and its audio material is published upon
+                        express request and direct permission of the Mixtape License Holder.
                     </p>
 
                     <audio controls preload="none">
@@ -252,7 +419,7 @@
                     href="{{ $trackUrl }}"
                     download
                 >
-                    Download {{ $displayTitle }} Mix
+                    Download {{ $displayTitle }} Mix mp3 Legally
                 </a>
             </section>
         @endif
@@ -263,7 +430,7 @@
 
     <section class="tb-share-card">
         <p class="tb-share-heading">
-            🔗 Share {{ $displayTitle }} Music with others on
+            🔗 Share {{ $displayTitle }} DJ Mixtape with others on
         </p>
 
         <div class="tb-share-row">
@@ -278,7 +445,7 @@
                 <a class="a2a_button_x"></a>
                 <a class="a2a_button_email"></a>
                 <a class="a2a_button_pinterest"></a>
-                <a class="a2a_button_linkedin"></a>
+                <a class="a2a_button_telegram"></a>
                 <a class="a2a_button_whatsapp"></a>
             </div>
 
@@ -290,7 +457,7 @@
     <section class="tb-music-detail tb-music-detail-related tb-mix-detail-related">
         <section class="tb-music-detail-discovery">
             <h2 class="tb-music-detail-heading">
-                Download Latest &amp; Other Mixes By {{ $djName }}
+                Discover Latest &amp; Other Mixes By {{ $djName }}
             </h2>
 
             <div class="tb-mix-detail-list">
@@ -319,7 +486,7 @@
                             $otherCoverUrl = asset(
                                 str_starts_with($otherPath, 'images/')
                                     ? $otherPath
-                                    : 'images/dj/' . basename($otherPath)
+                                    : 'images/' . basename($otherPath)
                             );
                         }
                     @endphp
@@ -342,7 +509,7 @@
                             <strong>{{ $otherMix->dj_name }}</strong>
                             <span><b>{{ $otherMix->mix_title }}</b></span>
 
-                            <small>Listen & Download</small>
+                            <small>Discover</small>
                         </span>
                     </a>
                 @empty
@@ -376,7 +543,7 @@
                             $djImageUrl = asset(
                                 str_starts_with($djImagePath, 'images/')
                                     ? $djImagePath
-                                    : 'images/dj/' . basename($djImagePath)
+                                    : 'images/' . basename($djImagePath)
                             );
                         }
                     @endphp
@@ -398,7 +565,7 @@
                         <span class="tb-mix-detail-item-text">
                             <strong>{{ $otherDj->dj_name }}</strong>
                             <span><b>{{ $otherDj->mix_title }}</b></span>
-                            <small>Listen & Download</small>
+                            <small>Discover</small>
                         </span>
                     </a>
                 @empty
