@@ -45,7 +45,7 @@
                 
                     <button
                         type="button"
-                        class="tb-comment-like"
+                        class="tb-comment-like{{ (int) $comment->likes_count > 0 ? ' has-liked' : '' }}"
                         data-like-url="{{ route('comments.like', [
                             'comment' => $comment->id,
                         ]) }}"

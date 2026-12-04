@@ -196,19 +196,23 @@
 }
 
 .tb-comment-like svg {
-    color: #e11d48;
-    fill: #e11d48;
+    fill: none;
     transition: transform 0.15s ease;
+}
+
+.tb-comment-like.has-liked {
+    color: #e11d48;
+}
+
+.tb-comment-like.has-liked svg {
+    fill: currentColor;
 }
 
 .tb-comment-like:hover svg {
     transform: scale(1.12);
 }
 
-.tb-comment-like:hover,
-.tb-comment-like.has-liked {
-    color: #e11d48;
-}
+
 
 .tb-comment-like:focus-visible {
     outline: 2px solid #e11d48;

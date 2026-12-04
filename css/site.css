@@ -667,8 +667,9 @@
     }
 
     .tb-home-mix-thumb {
-        flex: 0 0 44%;
-        width: 44%;
+        flex: 0 0 48%;
+        width: 48%;
+        max-width: none;
         height: 125px;
     }
 
@@ -810,10 +811,14 @@
 }
 
 @media (max-width: 420px) {
-    .tb-home-blog-thumb,
-    .tb-home-mix-thumb {
+    .tb-home-blog-thumb {
         flex-basis: 90px;
         width: 90px;
+    }
+
+    .tb-home-mix-thumb {
+        flex-basis: 108px;
+        width: 110px;
     }
 }
 
@@ -893,51 +898,22 @@
     align-self: flex-start;
     margin-bottom: 8px;
     padding: 4px 9px;
-    border-radius: 5px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    background: transparent;
     font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
 }
 
-.tb-cat-sports-news {
-    color: #fff;
-    background: #3d61ff;
-}
-
-.tb-cat-celebrity-news {
-    color: #fff;
-    background: #dd086c;
-}
-
-.tb-cat-education {
-    color: #fff;
-    background: #087986;
-}
-
-.tb-cat-articles {
-    color: #fff;
-    background: #495a70;
-}
-
-.tb-cat-hot-topics {
-    color: #fff;
-    background: #eb2816;
-}
-
-.tb-cat-net-worth {
-    color: #251900;
-    background: #e4b327;
-}
-
-.tb-cat-news {
-    color: #fff;
-    background: #1d019b;
-}
-
-.tb-cat-music-reviews {
-    color: #fff;
-    background: #16803d;
-}
+.tb-home-blog-category.tb-cat-sports-news    { color: #3d61ff; }
+.tb-home-blog-category.tb-cat-celebrity-news { color: #dd086c; }
+.tb-home-blog-category.tb-cat-education      { color: #087986; }
+.tb-home-blog-category.tb-cat-articles       { color: #495a70; }
+.tb-home-blog-category.tb-cat-hot-topics     { color: #eb2816; }
+.tb-home-blog-category.tb-cat-net-worth      { color: #8a6100; }
+.tb-home-blog-category.tb-cat-news           { color: #1d019b; }
+.tb-home-blog-category.tb-cat-music-reviews  { color: #16803d; }
 
 .tb-home-blog-title {
     display: -webkit-box;
@@ -1560,6 +1536,22 @@ html.tb-copyright-is-open {
 .tb-mp3-license-link:focus,
 .tb-mp3-license-link:active {
     text-decoration: none !important;
+}
+
+.tb-djmix-audiomack {
+    width: min(100%, 540px);
+    margin-inline: auto;
+    text-align: left;
+}
+
+.tb-djmix-audiomack iframe {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.tb-djmix-audiomack .tb-embed-license-link {
+    margin: 6px 0 0;
 }
 
 @media (max-width: 480px) {
@@ -2400,9 +2392,11 @@ a.tb-music-detail-blue:hover {
 
 .tb-blog-category-button,
 .tb-blog-badge {
-    color: var(--badge-color);
-    background: var(--badge-background);
+    color: var(--badge-background);
+    background: transparent;
+    border: 1px solid #e5e7eb;
     font-weight: 800;
+    font-size: 11px;
     text-decoration: none;
 }
 
@@ -2822,14 +2816,15 @@ a.tb-blog-badge:hover {
 .tb-article-badge {
     display: inline-block;
     flex: 0 0 auto;
-    padding: 4px 10px;
-    border-radius: 15px;
-    color: var(--badge-color, #fff);
-    background: var(--badge-background, #16803d);
+    padding: 4px 9px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    color: var(--badge-background, #16803d);
+    background: transparent;
     font-size: 11px;
     font-weight: 800;
     line-height: 1.2;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .tb-article-main h1 {
@@ -5229,4 +5224,37 @@ a.tb-pagination-link:hover {
     .tb-mp3-license-link .tb-embed-license-action {
         font-size: 12px !important;
     }
+}
+
+#tb-embed-license-dialog.tb-music-embed-license-dialog {
+    height: max-content;
+    min-height: 0;
+}
+
+#tb-embed-license-dialog.tb-music-embed-license-dialog .tb-copyright-body {
+    height: auto;
+    min-height: 0;
+}
+
+.tb-statusly-ad {
+    width: min(100%, 300px);
+    margin: 16px auto;
+    text-align: center;
+}
+
+.tb-statusly-ad .tb-music-detail-ad-label {
+    margin-bottom: 6px;
+    color: #66736b;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.tb-statusly-ad a,
+.tb-statusly-ad img {
+    display: block;
+}
+
+.tb-statusly-ad img {
+    width: 100%;
+    height: auto;
 }

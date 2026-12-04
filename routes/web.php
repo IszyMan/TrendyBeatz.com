@@ -142,8 +142,11 @@ Route::get('/blogs/{category}', [PageController::class, 'blogCategory'])
     ])
     ->name('blogs.category');
 
-Route::match(['get', 'post'], '/blog/{slug}', [PageController::class, 'blogDetails'])
-    ->name('blogs.show');    
+Route::get('/blog/{slug}', [PageController::class, 'blogDetails'])
+    ->name('blogs.show');
+
+Route::post('/blog-content/{slug}', [PageController::class, 'blogDetails'])
+    ->name('blogs.content');    
 
 Route::get('/published-by/{slug}', [PageController::class, 'blogsPublishedBy'])
     ->name('blogs.published_by');    
@@ -177,6 +180,11 @@ Route::controller(StaticPageController::class)->group(function () {
     Route::get('/disclaimer', 'disclaimer')->name('page.disclaimer');
 
     Route::get('/dmca', 'dmca')->name('page.dmca');
+    
+    Route::post('/dmca/removal-request', [
+        \App\Http\Controllers\DmcaMailController::class,
+        'store',
+    ])->middleware('throttle:5,1')->name('page.dmca.submit');
     
     Route::get('/copyright-licensing', 'copyrightLicensing')->name('page.copyright');
 });

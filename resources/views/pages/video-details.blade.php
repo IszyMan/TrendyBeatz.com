@@ -83,14 +83,25 @@
 
         $artistSlug = \Illuminate\Support\Str::slug($artistName);
         
-        $videoFile = trim((string) $video->TrackUrl);
-
-        if ($videoFile === '') {
-            $videoUrl = null;
-        } elseif (preg_match('~^https?://~i', $videoFile)) {
+        $videoFile = trim((string) ($video->TrackUrl ?? ''));
+        $cdnVideoUrl = rtrim((string) config('cdn.video_url'), '/');
+        $videoUrl = null;
+        
+        if (preg_match('~^https?://~i', $videoFile)) {
             $videoUrl = $videoFile;
-        } else {
-            $videoUrl = asset(ltrim($videoFile, '/'));
+        } elseif ($videoFile !== '' && $cdnVideoUrl !== '') {
+            $relativePath = ltrim($videoFile, '/');
+        
+            if (str_ends_with($cdnVideoUrl, '/video') && str_starts_with($relativePath, 'video/')) {
+                $relativePath = substr($relativePath, strlen('video/'));
+            }
+        
+            $relativePath = implode('/', array_map(
+                static fn (string $segment): string => rawurlencode(rawurldecode($segment)),
+                explode('/', $relativePath)
+            ));
+        
+            $videoUrl = $cdnVideoUrl . '/' . $relativePath;
         }
 
         /*
@@ -190,7 +201,12 @@
                 </time>
             </p>
         </header>
-
+        
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV35"></div><script>/* 5th 300x250 Banner */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV35"+String.fromCharCode(38)+"f=35"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
         <section class="tb-music-detail-section">
             <h2 class="tb-music-detail-heading">
                 Video Details
@@ -372,13 +388,54 @@
 
                         <div class="tb-copyright-dmca">
                             Do you want a DMCA removal? Send a removal email to
-                            <a href="mailto:info@trendybeatz.com">
+                            <a href="mailto:dmca@trendybeatz.com">
                                 dmca@trendybeatz.com
                             </a>.
                             </div>
                         @endif
                     </div>
                 </dialog>
+                
+                @if ($youtubeEmbed)
+                    <dialog
+                        id="tb-embed-license-dialog"
+                        class="tb-copyright-dialog tb-copyright-dialog--fair-use tb-music-embed-license-dialog"
+                        aria-labelledby="tb-embed-license-title"
+                    >
+                        <div class="tb-copyright-header">
+                            <h2 id="tb-embed-license-title">Embed License</h2>
+                
+                            <button
+                                type="button"
+                                class="tb-copyright-close"
+                                data-embed-license-close
+                                aria-label="Close embed license"
+                            >&times;</button>
+                        </div>
+                
+                        <div class="tb-copyright-body">
+                            <div class="tb-copyright-fair-use">
+                                <div data-embed-license-content="YouTube" hidden>
+                                    <p>
+                                        <strong>YouTube Embed License and Copyright Notice</strong>
+                                    </p>
+                                      <p>
+                                        This publication features an embedded YouTube video relating
+                                        to <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>. The video is displayed
+                                        through YouTube's official embedding functionality to enable
+                                        visitors to discover and watch the content directly on the
+                                        YouTube platform.
+                                    </p>
+                                </div>
+                
+                                <div class="tb-copyright-dmca">
+                                    For copyright enquiries or removal requests, use our
+                                    <a href="{{ route('page.dmca') }}">copyright removal form</a>.
+                                </div>
+                            </div>
+                        </div>
+                    </dialog>
+                @endif
             </div>
         </section>
 
@@ -393,12 +450,22 @@
                     About This Video
                 </h2>
 
+    <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV28"></div><script>/* MPU fixed size */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV28"+String.fromCharCode(38)+"f=28"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
                 <div class="tb-music-detail-description">
                     @if (filled($video->introduction))
                         <p class="tb-music-detail-introduction">
                             {{ strip_tags($video->introduction) }}
                         </p>
                     @endif
+
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV31"></div><script>/* 3rd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV31"+String.fromCharCode(38)+"f=31"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
 
                     @foreach ([$video->TrackInfo, $video->trackinfo1, $video->trackinfo2] as $paragraph)
                         @if (filled($paragraph))
@@ -425,7 +492,12 @@
             </section>
         @endif
         
-        <!--<div class="tb-green-button-group">
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV9"></div><script>/* 2nd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV9"+String.fromCharCode(38)+"f=9"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+        
+        <div class="tb-green-button-group">
         <a
             class="tb-green-button"
             href="https://t.me/+TodwxcYXdmu-P5Mh"
@@ -442,7 +514,12 @@
         >
             Read: Why You Should Stop Downloading Music and Start Streaming Instead
         </a>
-    </div>-->
+    </div>
+    
+            <div class="tb-music-detail-ad-label">
+        Trending on TrendyBeatz
+        <div id="AADIV33"></div><script>/* Trending Songs 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV33"+String.fromCharCode(38)+"f=33"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
 
         @if ($youtubeEmbed)
             <section class="tb-music-detail-listening">
@@ -451,12 +528,25 @@
                 <div class="tb-music-detail-youtube">
                     <iframe
                         src="{{ $youtubeEmbed }}"
-                        title="{{ $displayTitle }} video"
+                        title="{{ $displayTitle }} video"t
                         loading="lazy"
                         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen
                     ></iframe>
                 </div>
+                <button
+                    type="button"
+                    class="tb-copyright-link tb-embed-license-link"
+                    data-embed-license-open
+                    data-embed-platform="YouTube"
+                    data-embed-artist="{{ $artistName }}"
+                    data-embed-song="{{ $displayTitle }}"
+                    aria-haspopup="dialog"
+                    aria-controls="tb-embed-license-dialog"
+                >
+                    <span class="tb-embed-license-label">Embed License:</span>
+                    <span class="tb-embed-license-action">View License</span>
+                </button>
             </section>
         @endif
         
@@ -478,28 +568,56 @@
         
         
         
-        @if ($videoUrl)
+        @if ($videoUrl && $hasCopyrightPermission)
             <section class="tb-music-detail-listening">
-                <h2>Watch {{ $displayTitle }} Legally on TrendyBeatz Below:</h2>
+                <div class="tb-music-detail-audio">
+                    <h2>Watch and Download {{ $displayTitle }} Legally</h2>
         
-                <video
-                    class="tb-video-detail-player"
-                    controls
-                    preload="metadata"
-                    @if ($socialImage !== '') poster="{{ $socialImage }}" @endif
-                >
-                    <source src="{{ $videoUrl }}">
-                    Your browser does not support video playback.
-                </video>
+                    <p class="tb-music-copyright-notice">
+                        <strong>Copyright Notice:</strong>
+                        This video and its accompanying audio were published with
+                        direct permission from the copyright holder.
+                    </p>
         
-                <a
-                    class="tb-music-detail-download"
-                    href="{{ $videoUrl }}"
-                >
-                    Download {{ $displayTitle }} Video mp4 Legally
-                </a>
+        
+                    <video
+                        class="tb-video-detail-player"
+                        controls
+                        preload="metadata"
+                        @if ($socialImage !== '') poster="{{ $socialImage }}" @endif
+                    >
+                        <source src="{{ $videoUrl }}">
+                        Your browser does not support video playback.
+                    </video>
+                    <button
+                        type="button"
+                        class="tb-copyright-link tb-mp3-license-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        <span class="tb-embed-license-label">Copyright License:</span>
+                        <span class="tb-embed-license-action">View License</span>
+                    </button>
+        
+                    <a class="tb-music-detail-download" href="{{ $videoUrl }}" download>
+                        Download {{ $displayTitle }} Video MP4
+                    </a>
+                </div>
             </section>
         @endif
+        <br>
+          <div id="taboola-below-article-thumbnails"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'alternating-thumbnails-a',
+    container: 'taboola-below-article-thumbnails',
+    placement: 'Below Article Thumbnails',
+    target_type: 'mix'
+  });
+</script>
+
     </article>
 
     {{-- The share section  --}}
@@ -615,6 +733,31 @@
             </h2>
 
             <div class="tb-music-detail-discovery-list">
+                
+                 @foreach ($latestVideos as $item)
+                    <a href="{{ \App\Support\VideoUrl::detail($item) }}">
+                        <span class="tb-music-detail-icon" aria-hidden="true">
+                            ▶
+                        </span>
+
+                        <span class="tb-music-detail-discovery-text">
+                            <strong>{{ $item->artist_name }} - {{ $item->track_title }}</strong>
+                              
+                            
+                            <span>
+                                @if (filled($item->Featuring))
+                                      <b>  feat. {{ $item->Featuring }}</b>
+                                    @endif
+                            </span>
+                            <small>Tap to Discover</small>
+                        </span>
+                    </a>
+                @endforeach
+            
+
+                <a class="tb-home-view-all" href="{{route('videos.index')}}">
+                        View All Latest Videos →
+                </a>
                 @foreach ($latestSongs as $song)
                     <a href="{{ \App\Support\MusicUrl::detail($song) }}">
                         <span class="tb-music-detail-icon" aria-hidden="true">
@@ -642,30 +785,7 @@
                     View All Latest Music→
                 </a>
 
-                @foreach ($latestVideos as $item)
-                    <a href="{{ \App\Support\VideoUrl::detail($item) }}">
-                        <span class="tb-music-detail-icon" aria-hidden="true">
-                            ▶
-                        </span>
-
-                        <span class="tb-music-detail-discovery-text">
-                            <strong>{{ $item->artist_name }} - {{ $item->track_title }}</strong>
-                              
-                            
-                            <span>
-                                @if (filled($item->Featuring))
-                                      <b>  feat. {{ $item->Featuring }}</b>
-                                    @endif
-                            </span>
-                            <small>Tap to Discover</small>
-                        </span>
-                    </a>
-                @endforeach
-            </div>
-
-            <a class="tb-home-view-all" href="{{route('videos.index')}}">
-                    View All Latest Videos →
-                </a>
+               </div>
         </section>
     </div>
 
@@ -677,4 +797,23 @@
         'postTitle' => $artistName . ' - '
             . ($video->track_title ?? $video->TrackTitle),
     ])
+    
+        <script>
+window.addEventListener('load', function () {
+    setTimeout(function () {
+
+        var script = document.createElement('script');
+        script.src = 'https://dpjf9a2rbjbvp.cloudfront.net/?afjpd=1254146';
+        script.async = true;
+        script.setAttribute('data-cfasync', 'false');
+        document.body.appendChild(script);
+        var script = document.createElement('script');
+        script.src = 'https://js.mbidadm.com/static/scripts.js';
+        script.async = true;
+        script.setAttribute('data-admpid', '437132');
+        document.body.appendChild(script);
+
+    }, 3000);
+}, { once: true });
+</script>
 @endsection

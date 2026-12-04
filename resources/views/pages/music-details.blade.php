@@ -139,6 +139,11 @@
     <!--<div class="tb-music-detail-ad-label">
         Advertisement
     </div>-->
+    
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV35"></div><script>/* 5th 300x250 Banner */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV35"+String.fromCharCode(38)+"f=35"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
 
     <section class="tb-music-detail-section">
         <h2 class="tb-music-detail-heading">
@@ -351,7 +356,7 @@
 
                         <div class="tb-copyright-dmca">
                             Do you want a DMCA removal? Send a removal email to
-                            <a href="mailto:info@trendybeatz.com">
+                            <a href="mailto:dmca@trendybeatz.com">
                                 dmca@trendybeatz.com
                             </a>.
                         </div>
@@ -361,7 +366,7 @@
             
             <dialog
                 id="tb-embed-license-dialog"
-                class="tb-copyright-dialog tb-copyright-dialog--fair-use"
+                class="tb-copyright-dialog tb-copyright-dialog--fair-use tb-music-embed-license-dialog"
                 aria-labelledby="tb-embed-license-title"
             >
                 <div class="tb-copyright-header">
@@ -435,8 +440,8 @@
                 
                         <div class="tb-copyright-dmca">
                             For copyright-related enquiries or removal requests, contact
-                            <a href="mailto:info@trendybeatz.com">
-                                info@trendybeatz.com
+                            <a href="mailto:dmca@trendybeatz.com">
+                                dmca@trendybeatz.com
                             </a>.
                         </div>
                 
@@ -490,7 +495,10 @@
                         {{ $introduction }}
                     </p>
                 @endif
-
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV31"></div><script>/* 3rd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV31"+String.fromCharCode(38)+"f=31"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
                 @foreach ($descriptionParagraphs as $paragraph)
                     <p>{!! nl2br(e($paragraph)) !!}</p>
                 @endforeach
@@ -509,15 +517,20 @@
         </section>
     @endif
     
+    <br>
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV9"></div><script>/* 2nd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV9"+String.fromCharCode(38)+"f=9"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
     
-    <!--<div class="tb-green-button-group">
+    <div class="tb-green-button-group">
         <a
             class="tb-green-button"
             href="https://t.me/+TodwxcYXdmu-P5Mh"
             target="_blank"
             rel="nofollow"
         >
-            Join Our Telegram Group For Latest Music
+            Join Our Telegram Group For Latest Music News
         </a>
     
         <a
@@ -527,19 +540,15 @@
         >
             Read: Why You Should Stop Downloading Music and Start Streaming Instead
         </a>
-    </div>-->
-    
+    </div>
+        <div class="tb-music-detail-ad-label">
+        Trending on TrendyBeatz
+        <div id="AADIV33"></div><script>/* Trending Songs 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV33"+String.fromCharCode(38)+"f=33"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
 
     @php
-        $trackPath = trim((string) $song->TrackUrl);
-
-        $trackUrl = $trackPath === ''
-            ? null
-            : (
-                preg_match('~^https?://~i', $trackPath)
-                    ? $trackPath
-                    : asset(ltrim($trackPath, '/'))
-            );
+    
+        $showAudioDownload = $hasAudioFile && $copyrightImageUrl !== null;
 
         $digitalStore = trim((string) $song->buy_song);
 
@@ -567,7 +576,7 @@
        
 
   
-        @if ($youtubeEmbed || $audiomackEmbed || $digitalStoreUrl || $hasAudioFile)
+        @if ($youtubeEmbed || $audiomackEmbed || $digitalStoreUrl || $showAudioDownload)
             <section class="tb-music-detail-listening">
 
                {{-- YouTube and Audiomack --}}
@@ -667,9 +676,9 @@
                 <br><br>
 
                {{-- MP3 playback and download --}}
-                @if ($hasAudioFile)
+                @if ($showAudioDownload)
                     <div class="tb-music-detail-audio">
-                        <h2>Listen and Download {{ $fullTitle }} Legal Mp3</h2>
+                        <h2>Listen and Download {{ $fullTitle }} Mp3 Legally</h2>
 
                         <p class="tb-music-copyright-notice">
                             <strong>Copyright Notice:</strong>
@@ -980,4 +989,22 @@
         'postId' => $song->id,
         'postTitle' => $fullTitle,
     ])
+    <script>
+window.addEventListener('load', function () {
+    setTimeout(function () {
+
+        var script = document.createElement('script');
+        script.src = 'https://dpjf9a2rbjbvp.cloudfront.net/?afjpd=1254146';
+        script.async = true;
+        script.setAttribute('data-cfasync', 'false');
+        document.body.appendChild(script);
+        var script = document.createElement('script');
+        script.src = 'https://js.mbidadm.com/static/scripts.js';
+        script.async = true;
+        script.setAttribute('data-admpid', '437132');
+        document.body.appendChild(script);
+
+    }, 3000);
+}, { once: true });
+</script>
 @endsection

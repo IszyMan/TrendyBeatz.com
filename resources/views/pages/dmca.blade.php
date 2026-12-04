@@ -164,6 +164,48 @@
                 width: 100%;
             }
         }
+        .tb-dmca-form {
+            display: grid;
+            gap: 8px;
+        }
+        
+        .tb-dmca-form label {
+            margin-top: 6px;
+            font-weight: 700;
+        }
+        
+        .tb-dmca-form input,
+        .tb-dmca-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #c9d8ce;
+            border-radius: 5px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+        
+        .tb-dmca-form textarea {
+            resize: vertical;
+        }
+        
+        .tb-dmca-form p {
+            margin: 0;
+        }
+        
+        .tb-dmca-form .tb-dmca-button {
+            justify-self: start;
+            border: 0;
+            cursor: pointer;
+        }
+        
+        .tb-dmca-errors {
+            color: #9f1239;
+        }
+        
+        .tb-dmca-email {
+            margin-top: 16px;
+        }
     </style>
 
     <article class="tb-dmca">
@@ -232,22 +274,63 @@
             </p>
         </section>
 
-        <section class="tb-dmca-section tb-dmca-contact">
-            <h2>Copyright Removal Contact</h2>
-
-            <p>
-                Send your copyright removal requests to
-                <a href="mailto:info@trendybeatz.com">
-                    info@trendybeatz.com
-                </a>.
+        <section class="tb-dmca-section tb-dmca-contact" id="dmca-form">
+          <h2>Submit a Copyright Removal Request</h2>
+        
+            @if (session('dmca_success'))
+                <p role="status">{{ session('dmca_success') }}</p>
+            @endif
+        
+            @if ($errors->any())
+                <ul class="tb-dmca-errors" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        
+            <form class="tb-dmca-form" method="POST" action="{{ route('page.dmca.submit') }}">
+                @csrf
+        
+                <label for="dmca-name">Full name</label>
+                <input id="dmca-name" name="name" type="text"
+                    autocomplete="name" maxlength="150" value="{{ old('name') }}" required>
+        
+                <label for="dmca-email">Email address</label>
+                <input id="dmca-email" name="email" type="email"
+                    autocomplete="email" maxlength="254" value="{{ old('email') }}" required>
+                    
+                <label for="dmca-subject">Subject</label>
+                <input
+                    id="dmca-subject"
+                    name="subject"
+                    type="text"
+                    maxlength="150"
+                    value="{{ old('subject', 'Attention: Copyright Infringement') }}"
+                    required
+                >    
+        
+                <label for="dmca-rights">What rights do you hold to the material?</label>
+                <textarea id="dmca-rights" name="rights" rows="3" maxlength="2000"
+                    placeholder="Identify the work and explain whether you own the rights or represent the rights holder."
+                    required>{{ old('rights') }}</textarea>
+        
+                <label for="dmca-reason">Why are you requesting removal?</label>
+                <textarea id="dmca-reason" name="reason" rows="4" maxlength="5000"
+                    required>{{ old('reason') }}</textarea>
+        
+                <label for="dmca-links">Links to the material on TrendyBeatz</label>
+                <p id="dmca-links-help">Enter one full URL per line, up to 50 links.</p>
+                <textarea id="dmca-links" name="links" rows="5" maxlength="12000"
+                    aria-describedby="dmca-links-help" spellcheck="false"
+                    required>{{ old('links') }}</textarea>
+        
+                <button class="tb-dmca-button" type="submit">Submit Removal Request</button>
+            </form>
+        
+            <p class="tb-dmca-email">
+                You can also email <a href="mailto:dmca@trendybeatz.com">dmca@trendybeatz.com</a>.
             </p>
-
-            <a
-                class="tb-dmca-button"
-                href="mailto:info@trendybeatz.com?subject=Attention%3A%20Copyright%20Infringement"
-            >
-                Email a Copyright Removal Request
-            </a>
         </section>
     </article>
 @endsection

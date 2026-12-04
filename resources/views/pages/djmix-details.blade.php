@@ -102,15 +102,7 @@
             );
         }
 
-        $track = trim((string) $mix->track_url);
-
-        if ($track === '') {
-            $trackUrl = null;
-        } elseif (preg_match('~^https?://~i', $track)) {
-            $trackUrl = $track;
-        } else {
-            $trackUrl = asset(ltrim($track, '/'));
-        }
+        
         
         
         $backCover = trim((string) ($mix->back_cover ?? ''));
@@ -166,7 +158,12 @@
                 </time>
             </p>
         </header>
-
+        
+        <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV35"></div><script>/* 5th 300x250 Banner */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV35"+String.fromCharCode(38)+"f=35"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
         <section class="tb-music-detail-section">
             
 
@@ -324,12 +321,21 @@
                 <h2 class="tb-music-detail-heading">
                     About This DJ Mix
                 </h2>
-        
+                
+            <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV28"></div><script>/* MPU fixed size */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV28"+String.fromCharCode(38)+"f=28"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
                 <div class="tb-music-detail-description">
                     @foreach ($aboutParagraphs as $paragraph)
                         <p>{!! nl2br(e($paragraph)) !!}</p>
                     @endforeach
-                    
+                            <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV31"></div><script>/* 3rd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV31"+String.fromCharCode(38)+"f=31"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+
                     
                     <!--<p class="tb-artist-discovery-note">
                         <em>
@@ -341,8 +347,12 @@
         @endif
         
       
+    <div class="tb-music-detail-ad-label">
+        Advertisement
+        <div id="AADIV9"></div><script>/* 2nd 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV9"+String.fromCharCode(38)+"f=9"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
         
-        <!--<div class="tb-green-button-group">
+        <div class="tb-green-button-group">
         <a
             class="tb-green-button"
             href="https://t.me/+TodwxcYXdmu-P5Mh"
@@ -359,7 +369,7 @@
         >
             Read: Why You Should Stop Downloading Music and Start Streaming Instead
         </a>
-    </div>-->
+    </div>
     
     
     @if ($backCoverUrl)
@@ -379,25 +389,78 @@
         </section>
     @endif
         
+     <div class="tb-music-detail-ad-label">
+        Trending on TrendyBeatz
+        <div id="AADIV33"></div><script>/* Trending Songs 300x250 */ var ts=Math.random()+"_"+Date.now(),k=decodeURIComponent(document.cookie),ca=k.split(';'),psc="";for(var i=0;i<ca.length;i++){var c=ca[i];while(c.charAt(0)==' ') c=c.substring(1);if (c.indexOf("adcapban")==0)psc+=(psc==""?"":",")+c.replace("adcapban","").replace("=",",");}var s = document.createElement("script");s.src="https://tbadverts.com/ser.php?t=AADIV33"+String.fromCharCode(38)+"f=33"+String.fromCharCode(38)+"psc="+psc+String.fromCharCode(38)+"ts="+ts;document.head.appendChild(s);</script>
+    </div>
+    
         @if (filled($mix->audiomack_embed_url ?? null))
             <section class="tb-music-detail-section">
                 <h3 style="color:green; text-align:center">
                     Stream {{ $displayTitle }} Legally on TrendyBeatz Below:
                 </h3>
-        
-                <iframe
-                    src="{{ $mix->audiomack_embed_url }}"
-                    title="{{ $displayTitle }} on Audiomack"
-                    width="100%"
-                    height="252"
-                    scrolling="no"
-                    loading="lazy"
-                    style="border: 0; display: block;"
-                ></iframe>
+                 <div class="tb-djmix-audiomack">
+                    <iframe
+                        src="{{ $mix->audiomack_embed_url }}"
+                        title="{{ $displayTitle }} on Audiomack"
+                        width="100%"
+                        height="252"
+                        scrolling="no"
+                        loading="lazy"
+                        style="border: 0; display: block;"
+                    ></iframe>
+                
+                    <button
+                        type="button"
+                        class="tb-copyright-link tb-embed-license-link"
+                        data-embed-license-open
+                        data-embed-platform="Audiomack"
+                        data-embed-artist="{{ $djName }}"
+                        data-embed-song="{{ $displayTitle }}"
+                    >
+                        <span class="tb-embed-license-label">Embed License:</span>
+                        <span class="tb-embed-license-action">View License</span>
+                    </button>
+                </div>
+                
+                <dialog
+                    id="tb-embed-license-dialog"
+                    class="tb-copyright-dialog tb-copyright-dialog--fair-use tb-music-embed-license-dialog"
+                    aria-labelledby="tb-embed-license-title"
+                >
+                    <div class="tb-copyright-header">
+                        <h2 id="tb-embed-license-title">Embed License</h2>
+                
+                        <button
+                            type="button"
+                            class="tb-copyright-close"
+                            data-embed-license-close
+                            aria-label="Close embed license"
+                        >&times;</button>
+                    </div>
+                
+                    <div class="tb-copyright-body">
+                        <div class="tb-copyright-fair-use">
+                            <div data-embed-license-content="Audiomack" hidden>
+                                <p><strong>Audiomack Embed License and Copyright Notice</strong></p>
+                                <p>
+                                    This page streams
+                                    <strong class="tb-copyright-full-title">{{ $displayTitle }}</strong>
+                                    through Audiomack's official embedded player.
+                                </p>
+                            </div>
+                
+                            <div class="tb-copyright-dmca">
+                                For copyright enquiries or removal requests, email
+                                <a href="mailto:dmca@trendybeatz.com">dmca@trendybeatz.com</a>.
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
             </section>
         @endif
 
-        @if ($hasAudioFile)
+        @if ($hasAudioFile && $copyrightImageUrl !== null)
             <section class="tb-music-detail-listening">
                 <h2>Listen to {{ $displayTitle }}</h2>
 
@@ -407,6 +470,17 @@
                         This DJ Mixtape and its audio material is published upon
                         express request and direct permission of the Mixtape License Holder.
                     </p>
+                    
+                    <button
+                        type="button"
+                        class="tb-copyright-link tb-mp3-license-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        <span class="tb-embed-license-label">Copyright License:</span>
+                        <span class="tb-embed-license-action">View License</span>
+                    </button>
 
                     <audio controls preload="none">
                         <source src="{{ $trackUrl }}">
@@ -423,6 +497,17 @@
                 </a>
             </section>
         @endif
+        <br>
+          <div id="taboola-below-article-thumbnails"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'alternating-thumbnails-a',
+    container: 'taboola-below-article-thumbnails',
+    placement: 'Below Article Thumbnails',
+    target_type: 'mix'
+  });
+</script>
     </article>
 
 
@@ -588,4 +673,22 @@
         'postId' => $mix->id,
         'postTitle' => $djName . ' - ' . $mix->mix_title,
     ])
+        <script>
+window.addEventListener('load', function () {
+    setTimeout(function () {
+
+        var script = document.createElement('script');
+        script.src = 'https://dpjf9a2rbjbvp.cloudfront.net/?afjpd=1254146';
+        script.async = true;
+        script.setAttribute('data-cfasync', 'false');
+        document.body.appendChild(script);
+        var script = document.createElement('script');
+        script.src = 'https://js.mbidadm.com/static/scripts.js';
+        script.async = true;
+        script.setAttribute('data-admpid', '437132');
+        document.body.appendChild(script);
+
+    }, 3000);
+}, { once: true });
+</script>
 @endsection

@@ -301,7 +301,7 @@
                     <span class="tb-article-meta-item">
                         <span aria-hidden="true">🗓</span>
                         <time datetime="{{ $postedAt->toDateString() }}">
-                            {{ $postedAt->format('d M Y') }}
+                            {{ $postedAt->format('M d, Y') }}
                         </time>
                     </span>
                 @endif
@@ -359,6 +359,7 @@
                                 <div
                                     class="tb-article-rich-text"
                                     data-blog-description
+                                    data-csrf-token="{{ csrf_token() }}"
                                     aria-busy="true"
                                 >
                                     <p role="status">Loading...</p>
@@ -601,60 +602,8 @@
     ])
 
 
-    <script>
-        (() => {
-            const container = document.querySelector('[data-blog-description]');
-
-            if (!container) return;
-
-            async function loadDescription() {
-                container.setAttribute('aria-busy', 'true');
-                container.replaceChildren();
-
-                const status = document.createElement('p');
-                status.setAttribute('role', 'status');
-                status.textContent = 'Loading...';
-                container.appendChild(status);
-
-                try {
-                    const response = await fetch(window.location.pathname, {
-                        method: 'POST',
-                        credentials: 'same-origin',
-                        cache: 'no-store',
-                        headers: {
-                            'Accept': 'text/html',
-                            'X-CSRF-TOKEN': @json(csrf_token()),
-                        },
-                        signal: AbortSignal.timeout(15000),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error('Description could not be loaded.');
-                    }
-
-                    const html = await response.text();
-
-                    // Render the saved rich text, as the existing Blade does.
-                    container.innerHTML = html;
-                } catch (error) {
-                    container.replaceChildren();
-
-                    const message = document.createElement('p');
-                    message.setAttribute('role', 'status');
-                    message.textContent = 'The article could not be loaded.';
-
-                    const retry = document.createElement('button');
-                    retry.type = 'button';
-                    retry.textContent = 'Try again';
-                    retry.addEventListener('click', loadDescription);
-
-                    container.append(message, retry);
-                } finally {
-                    container.setAttribute('aria-busy', 'false');
-                }
-            }
-
-            loadDescription();
-        })();
-    </script>
+    @if ($hideDescriptionFromSource)
+        <script src="/js/blog-content/load-description.js" defer></script>
+    @endif
+    
 @endsection

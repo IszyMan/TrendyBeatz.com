@@ -4,9 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6353967042876840"
-     crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-6353967042876840">
      
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160361676-1"></script>
 <script>
@@ -128,7 +125,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link rel="stylesheet" href="{{ asset('css/trendybeatz.css') }}">
     <link rel="stylesheet" href="{{ asset('css/trendybeatz-nav.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('images/faviconn.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/comments.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/comments.css') }}?v={{ filemtime(public_path('css/comments.css')) }}">
     
 
 
@@ -346,7 +343,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </style>
 
-<!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5191608255268104"
+<!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5191"
      crossorigin="anonymous"></script>-->
      
 <script>
@@ -639,21 +636,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </script>
     
     
-   <!-- COMMENTS  SCRIPT LIKE-->
-   <script>
+  <!-- Comment likes -->
+    <script>
         document.addEventListener('click', async function (event) {
-            const button = event.target.closest('.tb-comment-like');
-        
+            const button = event.target.closest('.tb-comment-like[data-like-url]');
+    
             if (!button || button.disabled) {
                 return;
             }
-        
+    
             const count = button.querySelector('.tb-comment-like-count');
             const feedback = button.nextElementSibling;
-        
+    
             button.disabled = true;
             feedback.hidden = true;
-        
+    
             try {
                 const response = await fetch(button.dataset.likeUrl, {
                     method: 'POST',
@@ -663,26 +660,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         'X-CSRF-TOKEN': button.dataset.csrf
                     }
                 });
-        
+    
+                if (response.status === 429) {
+                    throw new Error('Please wait a moment before liking again.');
+                }
+    
+                if (response.status === 419) {
+                    throw new Error('Please refresh the page and try again.');
+                }
+    
                 if (!response.ok) {
-                    if (response.status === 429) {
-                        throw new Error('Please wait a moment before liking again.');
-                    }
-        
-                    if (response.status === 419) {
-                        throw new Error('Please refresh the page and try again.');
-                    }
-        
                     throw new Error('Could not save your like. Please try again.');
                 }
-        
-                const data = await response.json();
-        
-                count.textContent = new Intl.NumberFormat().format(
-                    data.likes_count
-                );
-        
-                button.classList.add('has-liked');
+    
+                const { likes_count } = await response.json();
+    
+                count.textContent = new Intl.NumberFormat().format(likes_count);
+                button.classList.toggle('has-liked', Number(likes_count) > 0);
             } catch (error) {
                 feedback.textContent = error.message || 'Please try again.';
                 feedback.hidden = false;
@@ -690,7 +684,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 button.disabled = false;
             }
         });
-        </script>
+    </script>
         
         <script src="{{ asset('js/comments.js') }}" defer></script>
 

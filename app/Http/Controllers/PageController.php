@@ -294,7 +294,7 @@ class PageController extends Controller
         /*
         * Build the audio URL without changing stored filenames.
         */
-        $trackPath = trim((string) ($song->track_url ?? ''));
+        $trackPath = trim((string) ($song->TrackUrl ?? ''));
 
         $cdnAudioUrl = rtrim(
             trim((string) config('cdn.audio_url')),
@@ -1610,10 +1610,10 @@ class PageController extends Controller
                 $relativePath = ltrim($trackPath, '/');
 
                 if (
-                    str_ends_with($cdnMixUrl, '/djmix')
-                    && str_starts_with($relativePath, 'djmix/')
+                    str_ends_with($cdnMixUrl, '/dj')
+                    && str_starts_with($relativePath, 'dj/')
                 ) {
-                    $relativePath = substr($relativePath, 6);
+                    $relativePath = substr($relativePath, strlen('dj/'));
                 }
 
                 $relativePath = implode(
