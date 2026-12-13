@@ -230,9 +230,6 @@ class ListingController extends Controller
             return $id;
         });
         } catch (\Throwable $exception) {
-            if ($newCover !== null) {
-                File::delete(public_path('images/' . $newCover));
-            }
 
             if ($newCopyright !== null) {
                 File::delete(public_path('images/copyright/' . $newCopyright));
@@ -341,9 +338,7 @@ class ListingController extends Controller
                 }
             });
         } catch (\Throwable $exception) {
-            if ($newCover !== null) {
-                File::delete(public_path('images/' . $newCover));
-            }
+            
 
             if ($newCopyright !== null) {
                 File::delete(public_path('images/copyright/' . $newCopyright));
@@ -617,32 +612,26 @@ class ListingController extends Controller
     private function saveCover(UploadedFile $file): string
     {
         $directory = public_path('images');
-
+    
         File::ensureDirectoryExists($directory);
-
+    
         $originalName = pathinfo(
             $file->getClientOriginalName(),
             PATHINFO_FILENAME
         );
-
+    
         $baseName = Str::limit(
             Str::slug($originalName) ?: 'image',
             140,
             ''
         );
-
+    
         $extension = $file->extension();
         $filename = $baseName . '.' . $extension;
-        $counter = 1;
-
-        // Avoid overwriting an existing image with the same name.
-        while (File::exists($directory . DIRECTORY_SEPARATOR . $filename)) {
-            $filename = $baseName . '-' . $counter . '.' . $extension;
-            $counter++;
-        }
-
+    
+        // Overwrite existing cover with the same filename.
         $file->move($directory, $filename);
-
+    
         return $filename;
     }
 

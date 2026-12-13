@@ -322,9 +322,25 @@
                     <span class="tb-article-meta-item tb-article-meta-updated">
                         Last updated:
                         <time datetime="{{ now()->toDateString() }}">
-                            {{ now()->format('M d, Y') }}
+                            {{ now()->format('M d, Y')  }}
                         </time>
+                        
+                        
+                       <a
+                            id="tb-article-favorite"
+                            class="tb-article-favorite"
+                            href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
+                            target="_blank"
+                            rel="noopener nofollow"
+                        >
+                            <img src="{{ asset('images/google-g.svg') }}" width="14" height="14" alt="">
+                            <span>Add to favorites</span>
+                        </a>
+                        
+                        
                     </span>
+                    
+                    
               
             </div>
 
@@ -416,6 +432,7 @@
                 <a class="a2a_button_pinterest"></a>
                 <a class="a2a_button_telegram"></a>
                 <a class="a2a_button_whatsapp"></a>
+                
             </div>
 
             

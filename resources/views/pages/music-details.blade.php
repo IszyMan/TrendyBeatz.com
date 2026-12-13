@@ -867,7 +867,7 @@
                                 → {{ $album->title }}
 
                                 @if ($album->released_year)
-                                    Album Released in
+                                    Released in
                                     {{ $album->released_year }}
                                 @endif
                             </strong>
@@ -989,7 +989,7 @@
         'postId' => $song->id,
         'postTitle' => $fullTitle,
     ])
-    <script>
+    <!--<script>
 window.addEventListener('load', function () {
     setTimeout(function () {
 
@@ -1002,6 +1002,20 @@ window.addEventListener('load', function () {
         script.src = 'https://js.mbidadm.com/static/scripts.js';
         script.async = true;
         script.setAttribute('data-admpid', '437132');
+        document.body.appendChild(script);
+
+    }, 3000);
+}, { once: true });
+</script>-->
+
+    <script>
+window.addEventListener('load', function () {
+    setTimeout(function () {
+
+        var script = document.createElement('script');
+        script.src = '//d7oc8z3lu6svo.cloudfront.net/?lzcod=1739245';
+        script.async = true;
+        script.setAttribute('data-cfasync', 'false');
         document.body.appendChild(script);
 
     }, 3000);

@@ -3146,6 +3146,29 @@ a.tb-blog-badge:hover {
     font-size: 12px;
 }
 
+.tb-article-favorite {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 3px 8px;
+    box-sizing: border-box;
+    border: 1px solid #b8b8b8;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tb-article-favorite:hover {
+    background: #f5f5f5;
+    text-decoration: none;
+}
+
 @media (max-width: 768px) {
     .tb-article-meta {
         gap: 8px 12px;
@@ -5236,25 +5259,217 @@ a.tb-pagination-link:hover {
     min-height: 0;
 }
 
-.tb-statusly-ad {
-    width: min(100%, 300px);
-    margin: 16px auto;
-    text-align: center;
+/* =========================================================
+   OFFICIAL CORRESPONDENCE
+   ========================================================= */
+
+.tb-official-correspondence {
+    position: relative;
+    overflow: hidden;
+    padding: 0 !important;
+    border: 1px solid #dfe8e2 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 8px 28px rgba(20, 37, 27, 0.07);
 }
 
-.tb-statusly-ad .tb-music-detail-ad-label {
-    margin-bottom: 6px;
-    color: #66736b;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.tb-statusly-ad a,
-.tb-statusly-ad img {
+/* Top green accent */
+.tb-official-correspondence::before {
+    content: "";
     display: block;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #198754 0%,
+        #20a464 50%,
+        #198754 100%
+    );
 }
 
-.tb-statusly-ad img {
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.tb-official-heading {
+    padding: 20px 20px 17px;
+    border-bottom: 1px solid #edf1ee;
+    background: linear-gradient(
+        180deg,
+        #f5faf7 0%,
+        #ffffff 100%
+    );
+}
+
+.tb-official-kicker {
+    display: block;
+    margin-bottom: 6px;
+    color: #198754;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.tb-official-heading h2 {
+    margin: 0 0 7px;
+    padding: 0;
+    border: 0;
+    color: #14251b;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.tb-official-heading p {
+    margin: 0;
+    color: #6b776f;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   CORRESPONDENCE LIST
+   ========================================================= */
+
+.tb-correspondence-list {
+    padding: 6px 10px 10px;
+}
+
+.tb-correspondence-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 13px 10px;
+    border-bottom: 1px solid #edf1ee;
+    color: inherit;
+    text-decoration: none !important;
+    transition:
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.tb-correspondence-item:last-child {
+    border-bottom: 0;
+}
+
+.tb-correspondence-item:hover {
+    background: #f5faf7;
+    transform: translateX(2px);
+}
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+
+.tb-correspondence-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    border: 1px solid #d7e8dc;
+    border-radius: 9px;
+    background: #eef8f2;
+    color: #198754;
+}
+
+.tb-correspondence-icon span {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* =========================================================
+   CORRESPONDENCE TEXT
+   ========================================================= */
+
+.tb-correspondence-content {
+    display: block;
+    min-width: 0;
+}
+
+.tb-correspondence-content strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #26372d;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.tb-correspondence-email {
+    display: block;
+    margin-bottom: 5px;
+    color: #198754;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.tb-correspondence-content small {
+    display: block;
+    color: #718078;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.tb-correspondence-item:focus-visible {
+    outline: 3px solid rgba(25, 135, 84, 0.25);
+    outline-offset: -3px;
+    border-radius: 8px;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   Font sizes remain the same as desktop.
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .tb-official-heading {
+        padding: 18px 16px 15px;
+    }
+
+    .tb-official-heading h2 {
+        font-size: 23px;
+    }
+
+    .tb-official-heading p {
+        font-size: 13px;
+    }
+
+    .tb-correspondence-list {
+        padding: 5px 8px 8px;
+    }
+
+    .tb-correspondence-item {
+        gap: 10px;
+        padding: 12px 8px;
+    }
+
+    .tb-correspondence-content strong {
+        font-size: 15px;
+    }
+
+    .tb-correspondence-email {
+        font-size: 14px;
+    }
+
+    .tb-correspondence-content small {
+        font-size: 13px;
+    }
+}
+
+.tb-top-ad-slot {
     width: 100%;
-    height: auto;
+    min-height: 250px;
 }

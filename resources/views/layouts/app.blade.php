@@ -121,7 +121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @endif
 
 
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v1={{ filemtime(public_path('css/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/trendybeatz.css') }}">
     <link rel="stylesheet" href="{{ asset('css/trendybeatz-nav.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('images/faviconn.png') }}">
@@ -131,220 +131,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <style>
 
-/* =========================================================
-   OFFICIAL CORRESPONDENCE
-   ========================================================= */
 
-.tb-official-correspondence {
-    position: relative;
-    overflow: hidden;
-    padding: 0 !important;
-    border: 1px solid #dfe8e2 !important;
-    border-radius: 14px !important;
-    background: #ffffff !important;
-    box-shadow: 0 8px 28px rgba(20, 37, 27, 0.07);
-}
-
-/* Top green accent */
-.tb-official-correspondence::before {
-    content: "";
-    display: block;
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        #198754 0%,
-        #20a464 50%,
-        #198754 100%
-    );
-}
-
-/* =========================================================
-   HEADING
-   ========================================================= */
-
-.tb-official-heading {
-    padding: 20px 20px 17px;
-    border-bottom: 1px solid #edf1ee;
-    background: linear-gradient(
-        180deg,
-        #f5faf7 0%,
-        #ffffff 100%
-    );
-}
-
-.tb-official-kicker {
-    display: block;
-    margin-bottom: 6px;
-    color: #198754;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    line-height: 1.4;
-    text-transform: uppercase;
-}
-
-.tb-official-heading h2 {
-    margin: 0 0 7px;
-    padding: 0;
-    border: 0;
-    color: #14251b;
-    font-size: 23px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-.tb-official-heading p {
-    margin: 0;
-    color: #6b776f;
-    font-size: 13px;
-    line-height: 1.65;
-}
-
-/* =========================================================
-   CORRESPONDENCE LIST
-   ========================================================= */
-
-.tb-correspondence-list {
-    padding: 6px 10px 10px;
-}
-
-.tb-correspondence-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin: 0;
-    padding: 13px 10px;
-    border-bottom: 1px solid #edf1ee;
-    color: inherit;
-    text-decoration: none !important;
-    transition:
-        background-color 0.18s ease,
-        transform 0.18s ease;
-}
-
-.tb-correspondence-item:last-child {
-    border-bottom: 0;
-}
-
-.tb-correspondence-item:hover {
-    background: #f5faf7;
-    transform: translateX(2px);
-}
-
-/* =========================================================
-   ICONS
-   ========================================================= */
-
-.tb-correspondence-icon {
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-    border: 1px solid #d7e8dc;
-    border-radius: 9px;
-    background: #eef8f2;
-    color: #198754;
-}
-
-.tb-correspondence-icon span {
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1;
-}
-
-/* =========================================================
-   CORRESPONDENCE TEXT
-   ========================================================= */
-
-.tb-correspondence-content {
-    display: block;
-    min-width: 0;
-}
-
-.tb-correspondence-content strong {
-    display: block;
-    margin-bottom: 3px;
-    color: #26372d;
-    font-size: 15px;
-    font-weight: 750;
-    line-height: 1.45;
-}
-
-.tb-correspondence-email {
-    display: block;
-    margin-bottom: 5px;
-    color: #198754;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.tb-correspondence-content small {
-    display: block;
-    color: #718078;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-/* =========================================================
-   KEYBOARD ACCESSIBILITY
-   ========================================================= */
-
-.tb-correspondence-item:focus-visible {
-    outline: 3px solid rgba(25, 135, 84, 0.25);
-    outline-offset: -3px;
-    border-radius: 8px;
-}
-
-/* =========================================================
-   MOBILE RESPONSIVENESS
-   Font sizes remain the same as desktop.
-   ========================================================= */
-
-@media (max-width: 600px) {
-    .tb-official-heading {
-        padding: 18px 16px 15px;
-    }
-
-    .tb-official-heading h2 {
-        font-size: 23px;
-    }
-
-    .tb-official-heading p {
-        font-size: 13px;
-    }
-
-    .tb-correspondence-list {
-        padding: 5px 8px 8px;
-    }
-
-    .tb-correspondence-item {
-        gap: 10px;
-        padding: 12px 8px;
-    }
-
-    .tb-correspondence-content strong {
-        font-size: 15px;
-    }
-
-    .tb-correspondence-email {
-        font-size: 14px;
-    }
-
-    .tb-correspondence-content small {
-        font-size: 13px;
-    }
-}
 
 </style>
 
 <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5191"
      crossorigin="anonymous"></script>-->
+
+<!--ADD TRENDYBEATZ AS FAVORITES IN GOOGLE SEARCH--> 
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script> 
+<!--End-->
      
 <script>
 (function () {
@@ -417,7 +213,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script async id="6ae84c5bbd89e15544178389" type="text/javascript" src="https://display.b-cdn.net/scripts/loader.js?file=6ae84c16bd89e15544178365-6ae84c5bbd89e15544178389"></script>
      
 </head>
+
 <body>
+    <div class="clever-core-ads tb-top-ad-slot"></div>
+    
     <header class="site-logo-bar"><a class="site-logo" href="{{ route('home') }}">Trendy<span>Beatz</span></a></header>
     @include('partials.navigation')
 
@@ -781,7 +580,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
 <noscript><div class="statcounter"><a title="Web Analytics" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/12888478/0/bc3f4f7d/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
-<div class="clever-core-ads"></div>
-<script>!function(){var o="9387ef5a571b7a1f3db9937e",e="dclsrv,gresrv,gasrv,fservr".split(",");document.currentScript.dataset.moa_id=o,function t(){var c,n;e.length&&(c=Math.floor(Math.random()*e.length),(n=document.createElement("script")).src="https://"+e.splice(c,1)[0]+".com/p.js?uid="+o+"&ref="+encodeURIComponent(location.href.toLowerCase()),n.onerror=function(){try{n.remove()}catch(t){}t()},document.head.appendChild(n))}()}();</script>
+<!--<script>!function(){var o="9387ef5a571b7a1f3db9937e",e="dclsrv,gresrv,gasrv,fservr".split(",");document.currentScript.dataset.moa_id=o,function t(){var c,n;e.length&&(c=Math.floor(Math.random()*e.length),(n=document.createElement("script")).src="https://"+e.splice(c,1)[0]+".com/p.js?uid="+o+"&ref="+encodeURIComponent(location.href.toLowerCase()),n.onerror=function(){try{n.remove()}catch(t){}t()},document.head.appendChild(n))}()}();</script>-->
+
+<!--ADD TO FAVOURITE SCRIPT-->
+<script>
+    (window.PREFERRED_SOURCE = window.PREFERRED_SOURCE || []).push(
+     function (preferredSource) {
+        const link = document.getElementById('tb-article-favorite');
+                        
+        preferredSource.init({ theme: 'light' });
+                        
+           link.addEventListener('click', function (event) {
+             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+               return;
+             }
+                        
+           event.preventDefault();
+         preferredSource.addPreferredSource();
+           });
+       }
+    );
+</script>
+
 </body>
 </html>

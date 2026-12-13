@@ -460,7 +460,8 @@
             </section>
         @endif
 
-        @if ($hasAudioFile && $copyrightImageUrl !== null)
+        @if ($hasAudioFile)
+        
             <section class="tb-music-detail-listening">
                 <h2>Listen to {{ $displayTitle }}</h2>
 
@@ -673,7 +674,7 @@
         'postId' => $mix->id,
         'postTitle' => $djName . ' - ' . $mix->mix_title,
     ])
-        <script>
+        <!--<script>
 window.addEventListener('load', function () {
     setTimeout(function () {
 
@@ -686,6 +687,20 @@ window.addEventListener('load', function () {
         script.src = 'https://js.mbidadm.com/static/scripts.js';
         script.async = true;
         script.setAttribute('data-admpid', '437132');
+        document.body.appendChild(script);
+
+    }, 3000);
+}, { once: true });
+</script>-->
+
+    <script>
+window.addEventListener('load', function () {
+    setTimeout(function () {
+
+        var script = document.createElement('script');
+        script.src = '//d7oc8z3lu6svo.cloudfront.net/?lzcod=1739245';
+        script.async = true;
+        script.setAttribute('data-cfasync', 'false');
         document.body.appendChild(script);
 
     }, 3000);
