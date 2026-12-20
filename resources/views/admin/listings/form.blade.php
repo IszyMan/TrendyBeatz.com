@@ -200,6 +200,7 @@
                 value="{{ old('track_number', $listing->track_number ?? 1) }}"
             >
         </label>
+        <br>
 
         <label class="admin-field admin-field-wide">
             Cover image
@@ -216,6 +217,8 @@
                 </small>
             @endif
         </label>
+        
+        <br>
 
 
         <label class="admin-field admin-field-wide" >
@@ -259,7 +262,7 @@
             </label>
         @endif
 
-
+         <br>
         
 
         <label class="admin-field admin-field-wide">

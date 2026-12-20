@@ -574,7 +574,73 @@ a.tb-pagination-link:hover,
 
 
 
+/* Activity Logs Summary */
 
+.admin-activity-summary {
+    background: #fff;
+    border: 1px solid #dfe5e1;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+}
+
+.admin-activity-summary-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.admin-activity-summary-heading span {
+    color: #666;
+    font-size: 12px;
+}
+
+.admin-activity-summary-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-activity-summary-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    color: #333;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.admin-activity-summary-item strong {
+    font-weight: 700;
+}
+
+.admin-activity-summary-item.summary-total {
+    background: #e5f2e8;
+    color: #166534;
+}
+
+.admin-activity-summary-item.summary-created {
+    background: #edf7ee;
+    color: #166534;
+}
+
+.admin-activity-summary-item.summary-updated {
+    background: #eef4fb;
+    color: #24558a;
+}
+
+.admin-activity-summary-item.summary-deleted {
+    background: #fef0f0;
+    color: #b91c1c;
+}
  
 
 

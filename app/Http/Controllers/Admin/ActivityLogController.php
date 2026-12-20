@@ -13,20 +13,20 @@ class ActivityLogController extends Controller
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:191'],
             'user_id' => ['nullable', 'integer', 'min:1'],
+            'date' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
         $search = trim((string) ($filters['search'] ?? ''));
         $selectedUser = $filters['user_id'] ?? null;
+        $selectedDate = $filters['date'] ?? null;
 
-        $logs = DB::table('activity_logs as log')
+        $query = DB::table('activity_logs as log')
             ->leftJoin('users as user', 'user.id', '=', 'log.user_id')
-            ->select(
-                'log.*',
-                'user.name as actor_name',
-                'user.username as actor_username'
-            )
             ->when($selectedUser, function ($query) use ($selectedUser) {
                 $query->where('log.user_id', $selectedUser);
+            })
+            ->when($selectedDate, function ($query) use ($selectedDate) {
+                $query->whereDate('log.created_at', $selectedDate);
             })
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
@@ -35,7 +35,25 @@ class ActivityLogController extends Controller
                         ->orWhere('user.name', 'like', "%{$search}%")
                         ->orWhere('user.username', 'like', "%{$search}%");
                 });
-            })
+            });
+
+        // Activity summary for all matching records.
+        $summary = (clone $query)
+            ->select('log.activity')
+            ->selectRaw('COUNT(*) as total')
+            ->groupBy('log.activity')
+            ->orderBy('log.activity')
+            ->get();
+
+        $totalActivities = $summary->sum('total');
+
+        // Detailed activity logs.
+        $logs = (clone $query)
+            ->select(
+                'log.*',
+                'user.name as actor_name',
+                'user.username as actor_username'
+            )
             ->orderByDesc('log.id')
             ->paginate(30)
             ->withQueryString();
@@ -49,7 +67,10 @@ class ActivityLogController extends Controller
             'logs',
             'users',
             'search',
-            'selectedUser'
+            'selectedUser',
+            'selectedDate',
+            'summary',
+            'totalActivities'
         ));
     }
 }

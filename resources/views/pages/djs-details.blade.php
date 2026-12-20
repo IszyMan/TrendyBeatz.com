@@ -101,6 +101,99 @@
                     <strong>Also Known As:</strong>
                     <span>{{ $djName }}</span>
                 </p>
+                
+                @php
+                    $copyrightFilename = \App\Support\CopyrightPermission::resolve(
+                        $dj->copyright_image ?? null
+                    );
+                
+                    $hasCopyrightPermission = $copyrightFilename !== null;
+                
+                    $copyrightLabel = $hasCopyrightPermission
+                        ? 'Direct Copyright Permission'
+                        : 'Fair Use';
+                
+                    $copyrightImageUrl = $hasCopyrightPermission
+                        ? asset('images/copyright/' . $copyrightFilename)
+                        : null;
+                @endphp
+                
+                <p class="tb-copyright-row">
+                    <strong>Copyright License:</strong>
+                
+                    <button
+                        type="button"
+                        class="tb-copyright-link"
+                        data-copyright-open
+                        aria-haspopup="dialog"
+                        aria-controls="tb-copyright-dialog"
+                    >
+                        {{ $copyrightLabel }}
+                    </button>
+                </p>
+                
+                <dialog
+                    id="tb-copyright-dialog"
+                    class="tb-copyright-dialog{{ $hasCopyrightPermission ? '' : ' tb-copyright-dialog--fair-use' }}"
+                    aria-labelledby="tb-copyright-title"
+                >
+                    <div class="tb-copyright-header">
+                        <h2 id="tb-copyright-title">
+                            {{ $copyrightLabel }}
+                        </h2>
+                
+                        <button
+                            type="button"
+                            class="tb-copyright-close"
+                            data-copyright-close
+                            aria-label="Close copyright notice"
+                            autofocus
+                        >
+                            &times;
+                        </button>
+                    </div>
+                
+                    <div class="tb-copyright-body">
+                        @if ($hasCopyrightPermission)
+                            <img
+                                class="tb-copyright-image"
+                                src="{{ $copyrightImageUrl }}"
+                                alt="{{ $copyrightLabel }} notice for {{ $djName }}"
+                            >
+                
+                            <p class="tb-copyright-image-error" hidden>
+                                The notice image is currently unavailable.
+                            </p>
+                        @else
+                            <div class="tb-copyright-fair-use">
+                                <p>
+                                    <strong>Fair Use Doctrine!</strong>
+                                </p>
+                
+                                <p>
+                                    This DJ profile is published for music discovery,
+                                    information, commentary and promotion of
+                                    <strong class="tb-copyright-full-title">{{ $djName }}</strong>.
+                
+                                    All copyrights in the DJ's mixtapes, individual
+                                    tracks, photographs and associated materials
+                                    belong to their respective copyright holders.
+                
+                                    Individual mixtapes may have their own copyright
+                                    permissions, which can be viewed on their
+                                    respective pages.
+                                </p>
+                            </div>
+                
+                            <div class="tb-copyright-dmca">
+                                Do you want a DMCA removal? Send a removal email to
+                                <a href="mailto:dmca@trendybeatz.com">
+                                    dmca@trendybeatz.com
+                                </a>.
+                            </div>
+                        @endif
+                    </div>
+                </dialog>
 
                 
             </div>

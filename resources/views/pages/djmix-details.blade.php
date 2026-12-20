@@ -210,16 +210,17 @@
 
 
                 @php
-                    $copyrightFilename = basename(
-                        trim((string) ($mix->copyright_image ?? ''))
+                    $copyrightFilename = \App\Support\CopyrightPermission::resolve(
+                        $mix->copyright_image ?? null,
+                        $mix->dj_copyright_image ?? null
                     );
-
-                    $hasCopyrightPermission = $copyrightFilename !== '';
-
+                
+                    $hasCopyrightPermission = $copyrightFilename !== null;
+                
                     $copyrightLabel = $hasCopyrightPermission
                         ? 'Direct Copyright Permission'
                         : 'Fair Use';
-
+                
                     $copyrightImageUrl = $hasCopyrightPermission
                         ? asset('images/copyright/' . $copyrightFilename)
                         : null;
@@ -693,7 +694,7 @@ window.addEventListener('load', function () {
 }, { once: true });
 </script>-->
 
-    <script>
+    <!--<script>
 window.addEventListener('load', function () {
     setTimeout(function () {
 
@@ -705,5 +706,5 @@ window.addEventListener('load', function () {
 
     }, 3000);
 }, { once: true });
-</script>
+</script>-->
 @endsection

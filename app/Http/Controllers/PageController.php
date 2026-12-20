@@ -15,7 +15,7 @@ use Illuminate\Http\Response;
 
 class PageController extends Controller
 {
-    private function tracks(): Builderb
+    private function tracks(): Builder
     {
         return DB::table('listings as listing')
             ->leftJoin(
@@ -122,6 +122,8 @@ class PageController extends Controller
                 'song.is_high_life as ishighlife',
                 'album.title as album_name',
                 'album.featuring as album_featuring',
+                'album.copyright_image as album_copyright_image',
+                'artist.copyright_image as artist_copyright_image',
                 'artist.id as artist_record_id',
                 'poster.name as posted_by_name'
             )
@@ -735,7 +737,7 @@ class PageController extends Controller
                 '=',
                 'video.posted_by'
             )
-            ->addSelect('poster.name as posted_by_name')
+            ->addSelect('poster.name as posted_by_name', 'artist.copyright_image as artist_copyright_image')
             ->where('video.id', $id)
             ->first();
 
@@ -1282,7 +1284,7 @@ class PageController extends Controller
                 '=',
                 'album.posted_by'
             )
-            ->addSelect('poster.name as posted_by_name')
+            ->addSelect('poster.name as posted_by_name', 'artist.copyright_image as artist_copyright_image')
             ->where('album.id', $id)
             ->first();
 
@@ -1513,7 +1515,7 @@ class PageController extends Controller
                 '=',
                 'mix.posted_by'
             )
-            ->addSelect('poster.name as posted_by_name')
+            ->addSelect('poster.name as posted_by_name', 'dj.copyright_image as dj_copyright_image')
             ->where('mix.id', $id)
             ->first();
 

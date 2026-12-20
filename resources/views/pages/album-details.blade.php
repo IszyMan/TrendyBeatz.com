@@ -226,24 +226,25 @@
 
 
                 @php
-                    $copyrightFilename = basename(
-                        trim((string) ($album->copyright_image ?? ''))
+                    $copyrightFilename = \App\Support\CopyrightPermission::resolve(
+                        $album->copyright_image ?? null,
+                        $album->artist_copyright_image ?? null
                     );
-
-                    $hasCopyrightPermission = $copyrightFilename !== '';
-
+                
+                    $hasCopyrightPermission = $copyrightFilename !== null;
+                
                     $copyrightLabel = $hasCopyrightPermission
                         ? 'Direct Copyright Permission'
                         : 'Fair Use';
-
+                
                     $copyrightImageUrl = $hasCopyrightPermission
                         ? asset('images/copyright/' . $copyrightFilename)
                         : null;
-
+                
                     $copyrightFeaturing = trim((string) ($album->featuring ?? ''));
-
+                
                     $copyrightAlbumTitle = $artistName . ' - ' . $albumTitle;
-
+                
                     if (
                         $copyrightFeaturing !== ''
                         && !preg_match('/\b(?:ft|feat|featuring)\.?\s/i', $albumTitle)
@@ -321,7 +322,7 @@
                             </div>
 
                         <div class="tb-copyright-dmca">
-                            Do you want a DMCA removal? Send a removal email to
+                            Do you still want a DMCA removal? Send a removal email to
                             <a href="mailto:info@trendybeatz.com">
                                 dmca@trendybeatz.com
                             </a>.

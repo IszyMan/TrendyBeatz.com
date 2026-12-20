@@ -169,6 +169,7 @@
             </small>
         @endif
     </label>
+    <br>
 
     <label class="admin-field admin-field-wide">
        <span style="color:red"> COPYRIGHT PERMISSION IMAGE</span>

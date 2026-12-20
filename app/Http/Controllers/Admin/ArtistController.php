@@ -12,6 +12,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use App\Support\ActivityLogger;
 
+
 class ArtistController extends Controller
 {
     private const COUNTRIES = [
@@ -60,6 +61,7 @@ class ArtistController extends Controller
         $this->acquireWriteLock();
 
         $filename = null;
+        $copyrightFilename = null;
 
         try {
             $this->rejectDuplicateName($data['Stage_Name']);
@@ -72,6 +74,14 @@ class ArtistController extends Controller
                 );
 
                 $values['img'] = $filename;
+            }
+            
+            if ($request->hasFile('copyright_image')) {
+                $copyrightFilename = $this->saveCopyrightImage(
+                    $request->file('copyright_image')
+                );
+            
+                $values['copyright_image'] = $copyrightFilename;
             }
 
             $userId = (int) $request->user()->id;
@@ -116,6 +126,12 @@ class ArtistController extends Controller
             if ($filename !== null) {
                 File::delete(public_path('images/' . $filename));
             }
+            
+            if ($copyrightFilename !== null) {
+                File::delete(
+                    public_path('images/copyright/' . $copyrightFilename)
+                );
+            }
 
             throw $exception;
         } finally {
@@ -148,6 +164,7 @@ class ArtistController extends Controller
         $this->acquireWriteLock();
 
         $filename = null;
+        $copyrightFilename = null;
 
         try {
             $this->rejectDuplicateName(
@@ -163,6 +180,18 @@ class ArtistController extends Controller
                 );
 
                 $values['img'] = $filename;
+            }
+            
+            
+            if ($request->hasFile('copyright_image')) {
+                $copyrightFilename = $this->saveCopyrightImage(
+                    $request->file('copyright_image')
+                );
+            
+                $values['copyright_image'] = $copyrightFilename;
+            
+            } elseif ($request->boolean('remove_copyright_image')) {
+                $values['copyright_image'] = null;
             }
 
             $values['updated_at'] = now();
@@ -212,6 +241,12 @@ class ArtistController extends Controller
         } catch (\Throwable $exception) {
             if ($filename !== null) {
                 File::delete(public_path('images/' . $filename));
+            }
+            
+            if ($copyrightFilename !== null) {
+                File::delete(
+                    public_path('images/copyright/' . $copyrightFilename)
+                );
             }
 
             throw $exception;
@@ -305,6 +340,18 @@ class ArtistController extends Controller
                 'image',
                 'mimes:jpg,jpeg,png,webp,gif',
                 'max:5120',
+            ],
+            
+            'copyright_image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+            
+            'remove_copyright_image' => [
+                'nullable',
+                'boolean',
             ],
         ]);
 
@@ -412,7 +459,39 @@ class ArtistController extends Controller
 
         return $filename;
     }
-
+    
+    
+    private function saveCopyrightImage(UploadedFile $image): string
+    {
+        $directory = public_path('images/copyright');
+    
+        File::ensureDirectoryExists($directory);
+    
+        $originalName = pathinfo(
+            $image->getClientOriginalName(),
+            PATHINFO_FILENAME
+        );
+    
+        $baseName = Str::limit(
+            Str::slug($originalName) ?: 'copyright',
+            140,
+            ''
+        );
+    
+        $extension = $image->extension();
+        $filename = $baseName . '.' . $extension;
+        $counter = 1;
+    
+        // Avoid overwriting an existing copyright image.
+        while (File::exists($directory . DIRECTORY_SEPARATOR . $filename)) {
+            $filename = $baseName . '-' . $counter . '.' . $extension;
+            $counter++;
+        }
+    
+        $image->move($directory, $filename);
+    
+        return $filename;
+    }
     private function deleteUploadedImage(?string $value): void
     {
         $filename = trim((string) $value);

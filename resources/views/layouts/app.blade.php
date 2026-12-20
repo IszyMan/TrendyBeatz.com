@@ -121,7 +121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @endif
 
 
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v1={{ filemtime(public_path('css/site.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v7={{ filemtime(public_path('css/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/trendybeatz.css') }}">
     <link rel="stylesheet" href="{{ asset('css/trendybeatz-nav.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('images/faviconn.png') }}">

@@ -1480,9 +1480,11 @@ html.tb-copyright-is-open {
 /* Text-only Fair Use popup */
 .tb-copyright-dialog.tb-copyright-dialog--fair-use {
     width: min(560px, calc(100vw - 24px));
-    height: auto;
+    height: fit-content;
+    min-height: 0;
     max-height: 85vh;
     max-height: 85dvh;
+    aspect-ratio: auto;
 }
 
 .tb-copyright-dialog--fair-use .tb-copyright-body {
@@ -4110,6 +4112,10 @@ a.tb-pagination-link:hover {
     font-weight: 700;
 }
 
+.tb-dj-detail-facts {
+    align-self: center;
+}
+
 .tb-artist-detail-bio {
     margin: 30px 0;
     padding: 0 16px;
@@ -4434,6 +4440,12 @@ a.tb-pagination-link:hover {
     text-decoration: none;
 }
 
+.tb-artist-detail-facts .tb-copyright-link {
+    font-weight: 700;
+}
+
+
+
 @media (max-width: 768px) {
     .tb-artist-detail {
         padding: 10px 14px 32px;
@@ -4572,6 +4584,10 @@ a.tb-pagination-link:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.tb-dj-detail-facts .tb-copyright-link {
+    font-weight: 700;
 }
 
 .tb-dj-detail-placeholder {
@@ -4723,6 +4739,9 @@ a.tb-pagination-link:hover {
     font-weight: 700;
     text-decoration: none;
 }
+
+
+
 
 @media (max-width: 768px) {
     .tb-dj-detail {
@@ -5473,3 +5492,6 @@ a.tb-pagination-link:hover {
     width: 100%;
     min-height: 250px;
 }
+
+
+

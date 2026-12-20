@@ -301,16 +301,17 @@
 
 
                 @php
-                    $copyrightFilename = basename(
-                        trim((string) ($video->copyright_image ?? ''))
+                    $copyrightFilename = \App\Support\CopyrightPermission::resolve(
+                        $video->copyright_image ?? null,
+                        $video->artist_copyright_image ?? null
                     );
-
-                    $hasCopyrightPermission = $copyrightFilename !== '';
-
+                
+                    $hasCopyrightPermission = $copyrightFilename !== null;
+                
                     $copyrightLabel = $hasCopyrightPermission
                         ? 'Direct Copyright Permission'
                         : 'Fair Use';
-
+                
                     $copyrightImageUrl = $hasCopyrightPermission
                         ? asset('images/copyright/' . $copyrightFilename)
                         : null;
@@ -387,7 +388,7 @@
                             </div>
 
                         <div class="tb-copyright-dmca">
-                            Do you want a DMCA removal? Send a removal email to
+                            Do you still want a DMCA removal? Send a removal email to
                             <a href="mailto:dmca@trendybeatz.com">
                                 dmca@trendybeatz.com
                             </a>.
@@ -528,7 +529,7 @@
                 <div class="tb-music-detail-youtube">
                     <iframe
                         src="{{ $youtubeEmbed }}"
-                        title="{{ $displayTitle }} video"t
+                        title="{{ $displayTitle }} video"
                         loading="lazy"
                         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen
@@ -817,7 +818,7 @@ window.addEventListener('load', function () {
 }, { once: true });
 </script>-->
 
-    <script>
+    <!--<script>
 window.addEventListener('load', function () {
     setTimeout(function () {
 
@@ -829,5 +830,5 @@ window.addEventListener('load', function () {
 
     }, 3000);
 }, { once: true });
-</script>
+</script>-->
 @endsection

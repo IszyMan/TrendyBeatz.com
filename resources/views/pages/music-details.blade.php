@@ -270,16 +270,18 @@
 
 
             @php
-                $copyrightFilename = basename(
-                    trim((string) ($song->copyright_image ?? ''))
+                $copyrightFilename = \App\Support\CopyrightPermission::resolve(
+                    $song->copyright_image ?? null,
+                    $song->album_copyright_image ?? null,
+                    $song->artist_copyright_image ?? null
                 );
-
-                $hasCopyrightPermission = $copyrightFilename !== '';
-
+            
+                $hasCopyrightPermission = $copyrightFilename !== null;
+            
                 $copyrightLabel = $hasCopyrightPermission
                     ? 'Direct Copyright Permission'
                     : 'Fair Use';
-
+            
                 $copyrightImageUrl = $hasCopyrightPermission
                     ? asset('images/copyright/' . $copyrightFilename)
                     : null;
@@ -355,7 +357,7 @@
                         </div>
 
                         <div class="tb-copyright-dmca">
-                            Do you want a DMCA removal? Send a removal email to
+                            Do you still want a DMCA removal? Send a removal email to
                             <a href="mailto:dmca@trendybeatz.com">
                                 dmca@trendybeatz.com
                             </a>.
@@ -548,7 +550,7 @@
 
     @php
     
-        $showAudioDownload = $hasAudioFile && $copyrightImageUrl !== null;
+        $showAudioDownload = $hasAudioFile && $hasCopyrightPermission;
 
         $digitalStore = trim((string) $song->buy_song);
 
@@ -1008,7 +1010,7 @@ window.addEventListener('load', function () {
 }, { once: true });
 </script>-->
 
-    <script>
+    <!--<script>
 window.addEventListener('load', function () {
     setTimeout(function () {
 
@@ -1020,5 +1022,5 @@ window.addEventListener('load', function () {
 
     }, 3000);
 }, { once: true });
-</script>
+</script>-->
 @endsection

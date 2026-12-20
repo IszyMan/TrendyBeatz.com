@@ -60,6 +60,7 @@ class DjController extends Controller
         $this->acquireWriteLock();
 
         $filename = null;
+        $copyrightFilename = null;
 
         try {
             $this->rejectDuplicateName($data['dj_name']);
@@ -72,6 +73,14 @@ class DjController extends Controller
                 );
 
                 $values['profile_img'] = $filename;
+            }
+            
+            if ($request->hasFile('copyright_image')) {
+                $copyrightFilename = $this->saveCopyrightImage(
+                    $request->file('copyright_image')
+                );
+            
+                $values['copyright_image'] = $copyrightFilename;
             }
 
             $userId = (int) $request->user()->id;
@@ -102,7 +111,13 @@ class DjController extends Controller
             if ($filename !== null) {
                 File::delete(public_path('images/' . $filename));
             }
-
+        
+            if ($copyrightFilename !== null) {
+                File::delete(
+                    public_path('images/copyright/' . $copyrightFilename)
+                );
+            }
+        
             throw $exception;
         } finally {
             $this->releaseWriteLock();
@@ -134,6 +149,7 @@ class DjController extends Controller
         $this->acquireWriteLock();
 
         $filename = null;
+        $copyrightFilename = null;
 
         try {
             $this->rejectDuplicateName(
@@ -150,6 +166,18 @@ class DjController extends Controller
                 );
 
                 $values['profile_img'] = $filename;
+            }
+            
+            if ($request->hasFile('copyright_image')) {
+                $copyrightFilename = $this->saveCopyrightImage(
+                    $request->file('copyright_image')
+                );
+            
+                $values['copyright_image'] = $copyrightFilename;
+            
+            } elseif ($request->boolean('remove_copyright_image')) {
+            
+                $values['copyright_image'] = null;
             }
 
             // Preserve the creator, public author, creation date,
@@ -199,7 +227,13 @@ class DjController extends Controller
             if ($filename !== null) {
                 File::delete(public_path('images/' . $filename));
             }
-
+        
+            if ($copyrightFilename !== null) {
+                File::delete(
+                    public_path('images/copyright/' . $copyrightFilename)
+                );
+            }
+        
             throw $exception;
         } finally {
             $this->releaseWriteLock();
@@ -272,6 +306,18 @@ class DjController extends Controller
                 'image',
                 'mimes:jpg,jpeg,png,webp,gif',
                 'max:5120',
+            ],
+            
+            'copyright_image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+            
+            'remove_copyright_image' => [
+                'nullable',
+                'boolean',
             ],
         ]);
 
@@ -390,6 +436,38 @@ class DjController extends Controller
 
         $image->move($directory, $filename);
 
+        return $filename;
+    }
+    
+    
+    private function saveCopyrightImage(UploadedFile $image): string
+    {
+        $directory = public_path('images/copyright');
+    
+        File::ensureDirectoryExists($directory);
+    
+        $originalName = pathinfo(
+            $image->getClientOriginalName(),
+            PATHINFO_FILENAME
+        );
+    
+        $baseName = Str::limit(
+            Str::slug($originalName) ?: 'copyright',
+            140,
+            ''
+        );
+    
+        $extension = $image->extension();
+        $filename = $baseName . '.' . $extension;
+        $counter = 1;
+    
+        while (File::exists($directory . DIRECTORY_SEPARATOR . $filename)) {
+            $filename = $baseName . '-' . $counter . '.' . $extension;
+            $counter++;
+        }
+    
+        $image->move($directory, $filename);
+    
         return $filename;
     }
 

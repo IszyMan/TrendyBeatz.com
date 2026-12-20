@@ -22,6 +22,16 @@
                 placeholder="Search title, action, or user..."
             >
         </label>
+        
+        <label class="admin-field">
+            Date
+        
+            <input
+                type="date"
+                name="date"
+                value="{{ $selectedDate }}"
+            >
+        </label>
 
         <label class="admin-field">
             User
@@ -55,6 +65,62 @@
             </a>
         </div>
     </form>
+    
+   <!-- <div class="admin-activity-summary">
+    
+        <div class="admin-activity-summary-heading">
+            <strong>Activity Summary</strong>
+    
+            <span>
+                {{ $selectedDate
+                    ? \Illuminate\Support\Carbon::parse(
+                        $selectedDate
+                    )->format('d M Y')
+                    : 'All dates' }}
+    
+                &middot;
+    
+                {{ $selectedUser
+                    ? ($users->firstWhere('id', $selectedUser)->name
+                        ?? 'Selected user')
+                    : 'All users' }}
+            </span>
+        </div>
+    
+        <div class="admin-activity-summary-items">
+    
+            <span class="admin-activity-summary-item summary-total">
+                Total Activities:
+                <strong>{{ number_format($totalActivities) }}</strong>
+            </span>
+    
+            @foreach ($summary as $item)
+                @php
+                    $activityLabel = ucfirst(
+                        str_replace(
+                            ['.', '_'],
+                            ' ',
+                            $item->activity
+                        )
+                    );
+    
+                    $action = \Illuminate\Support\Str::afterLast(
+                        $item->activity,
+                        '.'
+                    );
+                @endphp
+    
+                <span
+                    class="admin-activity-summary-item summary-{{ $action }}"
+                >
+                    {{ $activityLabel }}:
+                    <strong>{{ number_format($item->total) }}</strong>
+                </span>
+            @endforeach
+    
+        </div>
+    
+    </div> -->
 
     <div class="admin-panel">
         <div class="admin-table-wrap">
