@@ -64,7 +64,14 @@
                                     {{ $artist->Stage_Name ?: $artist->ArtistsName }}
                                 </strong>
                             </td>
-                            <td>{{ ucfirst($artist->country_id) }}</td>
+                            <td>
+                                {{ match ((string) $artist->country_id) {
+                                    '1' => 'Naija',
+                                    '2' => 'Ghana',
+                                    '3' => 'African',
+                                    default => ucfirst($artist->country_id ?? 'Unknown'),
+                                } }}
+                            </td>
                             <td>{{ $artist->IsPublished }}</td>
                             <td>
                                 <div class="admin-actions">

@@ -326,7 +326,7 @@
                         </time>
                         
                         
-                       <a
+                     <!--  <a
                             id="tb-article-favorite"
                             class="tb-article-favorite"
                             href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
@@ -335,7 +335,7 @@
                         >
                             <img src="{{ asset('images/google-g.svg') }}" width="14" height="14" alt="">
                             <span>Add to favorites</span>
-                        </a>
+                        </a>-->
                         
                         
                     </span>
@@ -408,7 +408,37 @@
                 <strong>Source:</strong>
                 <a href="{{ route('home') }}">TrendyBeatz</a>
             </p>
-        </article>
+            
+            {{-- Google Preferred Source --}}
+            <div class="tb-google-favorite-banner">
+            
+                <div class="tb-google-favorite-info">
+                    <strong>
+                        Follow Trendy<span>Beatz</span>
+                    </strong>
+            
+                    <small>See more of us on Google Search.</small>
+                </div>
+            
+                <a
+                    id="tb-article-favorite"
+                    class="tb-google-favorite-button"
+                    href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="{{ asset('images/google-g.svg') }}"
+                        width="16"
+                        height="16"
+                        alt=""
+                    >
+                    <span>Add to favorites</span>
+                </a>
+            
+            </div>
+            
+            </article>
 
 
         {{-- The share section  --}}

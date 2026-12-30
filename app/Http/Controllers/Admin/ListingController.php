@@ -46,6 +46,12 @@ class ListingController extends Controller
                 '=',
                 'listing.posted_by'
             )
+            ->leftJoin(
+                'albums as album',
+                'album.id',
+                '=',
+                'listing.album_id'
+            )
             ->select(
                 'listing.id',
                 'listing.track_title',
@@ -53,7 +59,12 @@ class ListingController extends Controller
                 'listing.is_published',
                 'listing.created_at',
                 'listing.track_title as TrackTitle',
-                'poster.name as posted_by_name'
+                'poster.name as posted_by_name',
+                'listing.youtube_embed_url',
+                'listing.audiomack_embed_url',
+                'listing.buy_song',
+                'listing.track_url',
+                'album.title as album_title'
             )
             ->selectRaw("
                 CASE listing.listing_type
@@ -98,6 +109,11 @@ class ListingController extends Controller
                         )
                         ->orWhere(
                             'artist.full_name',
+                            'like',
+                            '%' . $search . '%'
+                        )
+                        ->orWhere(
+                            'album.title',
                             'like',
                             '%' . $search . '%'
                         );

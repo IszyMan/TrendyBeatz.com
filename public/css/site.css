@@ -170,6 +170,17 @@
     .mobile-nav .dropbtn {
         cursor: pointer;
     }
+    
+    .mobile-nav .dropbtn .nav-toggle-icon::before {
+        content: "▼";
+    }
+    
+    .mobile-nav .dropbtn[aria-expanded="true"] .nav-toggle-icon::before {
+        content: "✕";
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1;
+    }
 
     .mobile-dropdown {
         position: relative;
@@ -1350,6 +1361,34 @@
     color: #0066cc;
     font: inherit;
     cursor: pointer;
+}
+
+/* Copyright License responsive font size */
+
+.tb-copyright-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.tb-copyright-row > .tb-copyright-link {
+    font-size: inherit;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .tb-copyright-row {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .tb-copyright-row {
+        font-size: 11px;
+        gap: 3px;
+    }
 }
 
 .tb-copyright-link,
@@ -5018,7 +5057,7 @@ a.tb-pagination-link:hover {
     font-style: italic;
     font-weight: 600;
     line-height: 1.45;
-    text-align: center;
+    text-align: left;
 }
 
 .tb-music-copyright-notice strong {
@@ -5491,6 +5530,125 @@ a.tb-pagination-link:hover {
 .tb-top-ad-slot {
     width: 100%;
     min-height: 250px;
+}
+
+
+/* Google Preferred Source Banner */
+
+.tb-google-favorite-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 620px;
+    margin: 30px auto 20px;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f6f6f6;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.tb-google-favorite-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tb-google-favorite-info strong {
+    display: block;
+    color: #111;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.tb-google-favorite-info strong span {
+    color: green;
+}
+
+.tb-google-favorite-info small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.tb-google-favorite-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid #b8b8b8;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+.tb-google-favorite-button img {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.tb-google-favorite-button:hover {
+    background: #f0f0f0;
+    color: #111;
+    border-color: #999;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .tb-google-favorite-banner {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .tb-google-favorite-info strong {
+        font-size: 14px;
+    }
+
+    .tb-google-favorite-info small {
+        font-size: 11px;
+    }
+
+    .tb-google-favorite-button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 320px) {
+    .tb-google-favorite-banner {
+        flex-wrap: wrap;
+    }
+}
+
+
+.tb-copyright-authorization-note {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    text-align: center;
+}
+
+.tb-copyright-authorization-note a {
+    color: #0066cc;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.tb-copyright-authorization-note a:hover {
+    text-decoration: underline;
 }
 
 

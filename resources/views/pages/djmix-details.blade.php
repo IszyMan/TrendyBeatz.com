@@ -218,7 +218,7 @@
                     $hasCopyrightPermission = $copyrightFilename !== null;
                 
                     $copyrightLabel = $hasCopyrightPermission
-                        ? 'Direct Copyright Permission'
+                        ? 'Express Copyright Authorization'
                         : 'Fair Use';
                 
                     $copyrightImageUrl = $hasCopyrightPermission
@@ -263,6 +263,13 @@
 
                     <div class="tb-copyright-body">
                         @if ($hasCopyrightPermission)
+                        
+                            <p class="tb-copyright-authorization-note">
+                                This copyright authorization was sent to our legal team via
+                                <a href="mailto:copyright@trendybeatz.com">
+                                    copyright@trendybeatz.com
+                                </a>.
+                            </p>
                             <img
                                 class="tb-copyright-image"
                                 src="{{ $copyrightImageUrl }}"
@@ -292,14 +299,16 @@
                                     mix or its associated materials is claimed.
                                 </p>-->
                             </div>
+                            
+                        @endif    
 
                             <div class="tb-copyright-dmca">
-                                Do you want a DMCA removal? Send a removal email to
+                                Do you still want a DMCA removal? Send a removal email to
                                 <a href="mailto:DMCA@Trendybeatz.com">
                                     dmca@trendybeatz.com
                                 </a>
                             </div>
-                        @endif
+                        
                     </div>
                 </dialog>
             </div>
@@ -419,7 +428,7 @@
                         data-embed-artist="{{ $djName }}"
                         data-embed-song="{{ $displayTitle }}"
                     >
-                        <span class="tb-embed-license-label">Embed License:</span>
+                        <span class="tb-embed-license-label">Audiomack Embed License:</span>
                         <span class="tb-embed-license-action">View License</span>
                     </button>
                 </div>
@@ -471,18 +480,20 @@
                         <strong>Copyright Notice:</strong>
                         This DJ Mixtape and its audio material is published upon
                         express request and direct permission of the Mixtape License Holder.
+                        <br><br>
+                        <button
+                            type="button"
+                            class="tb-copyright-link tb-mp3-license-link"
+                            data-copyright-open
+                            aria-haspopup="dialog"
+                            aria-controls="tb-copyright-dialog"
+                        >
+                            <span class="tb-embed-license-label">Copyright License:</span>
+                            <span class="tb-embed-license-action">View License</span>
+                        </button>
                     </p>
                     
-                    <button
-                        type="button"
-                        class="tb-copyright-link tb-mp3-license-link"
-                        data-copyright-open
-                        aria-haspopup="dialog"
-                        aria-controls="tb-copyright-dialog"
-                    >
-                        <span class="tb-embed-license-label">Copyright License:</span>
-                        <span class="tb-embed-license-action">View License</span>
-                    </button>
+                    
 
                     <audio controls preload="none">
                         <source src="{{ $trackUrl }}">
@@ -490,26 +501,77 @@
                     </audio>
                 </div>
 
-                <a
-                    class="tb-music-detail-download"
-                    href="{{ $trackUrl }}"
-                    download
-                >
-                    Download {{ $displayTitle }} Mix mp3 Legally
-                </a>
+                <div class="tb-music-detail-digital">
+                    <div class="tb-music-detail-digital-actions">
+                
+                        <a
+                            class="tb-music-detail-store"
+                            href="{{ $trackUrl }}"
+                            download
+                        >
+                            Download {{ $displayTitle }} Mix mp3 Legally
+                        </a>
+                
+                        <button
+                            type="button"
+                            class="tb-copyright-link tb-embed-license-link"
+                            data-copyright-open
+                            aria-haspopup="dialog"
+                            aria-controls="tb-copyright-dialog"
+                        >
+                            <span class="tb-embed-license-label">Mixtape Copyright License:</span>
+                            <span class="tb-embed-license-action">View License</span>
+                        </button>
+                
+                    </div>
+                </div>
+                
+                
             </section>
         @endif
-        <br>
-          <div id="taboola-below-article-thumbnails"></div>
-<script type="text/javascript">
-  window._taboola = window._taboola || [];
-  _taboola.push({
-    mode: 'alternating-thumbnails-a',
-    container: 'taboola-below-article-thumbnails',
-    placement: 'Below Article Thumbnails',
-    target_type: 'mix'
-  });
-</script>
+            
+            <br>
+    
+            {{-- Google Preferred Source --}}
+            <div class="tb-google-favorite-banner">
+    
+                <div class="tb-google-favorite-info">
+                    <strong>
+                        Follow Trendy<span>Beatz</span>
+                    </strong>
+    
+                    <small>See more of us on Google Search.</small>
+                </div>
+    
+                <a
+                    id="tb-article-favorite"
+                    class="tb-google-favorite-button"
+                    href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="{{ asset('images/google-g.svg') }}"
+                        width="16"
+                        height="16"
+                        alt=""
+                    >
+                    <span>Add to favorites</span>
+                </a>
+    
+            </div>
+            <br>
+    
+            <div id="taboola-below-article-thumbnails"></div>
+            <script type="text/javascript">
+              window._taboola = window._taboola || [];
+              _taboola.push({
+                mode: 'alternating-thumbnails-a',
+                container: 'taboola-below-article-thumbnails',
+                placement: 'Below Article Thumbnails',
+                target_type: 'mix'
+              });
+            </script>
     </article>
 
 

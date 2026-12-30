@@ -149,7 +149,7 @@
                     promotions@trendybeatz.com
                 </span>
                 <small>
-                    Music promotion submissions by artists, labels and official copyright holders.
+                    Music promotion submissions by artists, labels, promoters and official copyright holders.
                 </small>
             </span>
         </a>
@@ -201,6 +201,23 @@
                 </small>
             </span>
         </a>
+        
+        <a class="tb-correspondence-item" href="mailto:legal@trendybeatz.com">
+            <span class="tb-correspondence-icon" aria-hidden="true">
+                <span>↗</span>
+            </span>
+
+            <span class="tb-correspondence-content">
+                <strong>Legal Team</strong>
+                <span class="tb-correspondence-email">
+                    legal@trendybeatz.com
+                </span>
+                <small>
+                    Contact for the Legal Team, Legal inquiries and Requests.
+                </small>
+            </span>
+        </a>
+
 
     </div>
 </section>

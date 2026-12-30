@@ -88,7 +88,7 @@
             aria-expanded="false"
             aria-controls="musicDropdown"
         >
-            Music<br><span aria-hidden="true">▼</span>
+            Music<br><span class="nav-toggle-icon" aria-hidden="true"></span>
         </button>
 
         <div class="dropdown-content" id="musicDropdown" hidden>

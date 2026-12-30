@@ -184,6 +184,8 @@
         class="admin-embed-preview admin-field-wide"
         hidden
     ></div>
+    
+    
 
     <label class="admin-field">
         Front cover
@@ -217,13 +219,14 @@
         @endif
     </label>
 
-
+<br><br>
 
     <label class="admin-field admin-field-wide">
        <span style="color:red"> COPYRIGHT PERMISSION IMAGE </span>
 
         <input
             type="file"
+            id="mix-copyright-image"
             name="copyright_image"
             accept="image/jpeg,image/png,image/webp"
         >
@@ -238,30 +241,49 @@
         @enderror
     </label>
 
-    @if (filled($mix->copyright_image ?? null))
+    @if ($editing && filled($mix->copyright_image ?? null))
         <div class="admin-field admin-field-wide">
-            <img
-                src="{{ asset('images/copyright/' . basename($mix->copyright_image)) }}"
-                alt="Current copyright permission"
-                style="display: block; max-width: 220px; max-height: 220px; object-fit: contain;"
+            <div
+                id="mix-copyright-preview"
+                style="position: relative; width: 90px;"
             >
+                <img
+                    src="{{ asset('images/copyright/' . basename($mix->copyright_image)) }}"
+                    alt="Current copyright permission"
+                    style="display: block; width: 90px; height: 90px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px;"
+                >
+    
+                <button
+                    type="button"
+                    id="remove-mix-copyright-button"
+                    title="Remove copyright image"
+                    aria-label="Remove copyright image"
+                    style="position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; background: #dc2626; color: #fff; border: none; border-radius: 50%; font-size: 18px; line-height: 20px; padding: 0; cursor: pointer;"
+                >
+                    &times;
+                </button>
+            </div>
+    
+            <small
+                id="mix-copyright-remove-message"
+                style="color: #b91c1c;"
+                hidden
+            >
+                Copyright permission image will be removed when you save changes.
+            </small>
         </div>
-
-        <label class="admin-field admin-field-wide">
-            <input
-                type="checkbox"
-                name="remove_copyright_image"
-                value="1"
-                @checked(old('remove_copyright_image'))
-            >
-
-            Remove this permission image and use the Fair Use notice
-        </label>
     @endif
+    
+    <input
+        type="hidden"
+        name="remove_copyright_image"
+        id="remove-mix-copyright-image"
+        value="{{ old('remove_copyright_image', 0) }}"
+    >
         
     
    
-   
+   <br>
 
     <input type="hidden" name="IsPublished" value="NO">
 
@@ -360,4 +382,57 @@
 
     updatePreview();
 })();
+</script>
+
+<script>
+    (() => {
+        const removeButton = document.getElementById(
+            'remove-mix-copyright-button'
+        );
+
+        const removeInput = document.getElementById(
+            'remove-mix-copyright-image'
+        );
+
+        const preview = document.getElementById(
+            'mix-copyright-preview'
+        );
+
+        const message = document.getElementById(
+            'mix-copyright-remove-message'
+        );
+
+        const fileInput = document.getElementById(
+            'mix-copyright-image'
+        );
+
+        if (!removeButton || !removeInput || !preview || !message || !fileInput) {
+            return;
+        }
+
+        removeButton.addEventListener('click', () => {
+            removeInput.value = '1';
+            preview.hidden = true;
+            message.hidden = false;
+            fileInput.value = '';
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                removeInput.value = '0';
+                message.hidden = true;
+                preview.hidden = true;
+            } else {
+                const removing = removeInput.value === '1';
+
+                preview.hidden = removing;
+                message.hidden = !removing;
+            }
+        });
+
+        if (removeInput.value === '1') {
+            preview.hidden = true;
+            message.hidden = false;
+        }
+    })();
 </script>

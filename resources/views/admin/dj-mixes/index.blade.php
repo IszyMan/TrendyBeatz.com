@@ -38,6 +38,7 @@
                         <th>Mix / DJ</th>
                         <th>Year</th>
                         <th>Published</th>
+                        <th>Media Availability</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -53,6 +54,45 @@
                             </td>
                             <td>{{ $mix->released_year ?: '—' }}</td>
                             <td>{{ $mix->IsPublished }}</td>
+                            
+                            <td>
+                                <div class="admin-media-availability">
+                                    @php
+                                        $mediaItems = [
+                                            [
+                                                'label' => 'AM',
+                                                'name' => 'Audiomack',
+                                                'class' => 'media-audiomack',
+                                                'available' => filled($mix->audiomack_embed_url),
+                                            ],
+                                            [
+                                                'label' => 'MP3',
+                                                'name' => 'MP3 Download',
+                                                'class' => 'media-mp3',
+                                                'available' => filled($mix->track_url),
+                                            ],
+                                        ];
+                                    @endphp
+                            
+                                    @foreach ($mediaItems as $media)
+                                        <span
+                                            @class([
+                                                'admin-media-badge',
+                                                $media['class'],
+                                                'is-available' => $media['available'],
+                                                'is-unavailable' => !$media['available'],
+                                            ])
+                                            title="{{ $media['name'] }}: {{ $media['available'] ? 'Available' : 'Not available' }}"
+                                        >
+                                            <span class="admin-media-symbol">
+                                                {{ $media['available'] ? '✓' : '×' }}
+                                            </span>
+                            
+                                            {{ $media['label'] }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            </td>
                             <td>
                                 <div class="admin-actions">
                                     <a
@@ -88,7 +128,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5">No DJ mixes found.</td>
+                            <td colspan="6">No DJ mixes found.</td>
                         </tr>
                     @endforelse
                 </tbody>

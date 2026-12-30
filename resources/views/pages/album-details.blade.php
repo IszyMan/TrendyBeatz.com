@@ -234,7 +234,7 @@
                     $hasCopyrightPermission = $copyrightFilename !== null;
                 
                     $copyrightLabel = $hasCopyrightPermission
-                        ? 'Direct Copyright Permission'
+                        ? 'Express Copyright Authorization'
                         : 'Fair Use';
                 
                     $copyrightImageUrl = $hasCopyrightPermission
@@ -290,6 +290,13 @@
 
                     <div class="tb-copyright-body">
                         @if ($hasCopyrightPermission)
+                        
+                            <p class="tb-copyright-authorization-note">
+                                This copyright authorization was sent to our legal team via
+                                <a href="mailto:copyright@trendybeatz.com">
+                                    copyright@trendybeatz.com
+                                </a>.
+                            </p>
                             <img
                                 class="tb-copyright-image"
                                 src="{{ $copyrightImageUrl }}"
@@ -320,6 +327,8 @@
                                 </p>-->
                                 
                             </div>
+                            
+                        @endif    
 
                         <div class="tb-copyright-dmca">
                             Do you still want a DMCA removal? Send a removal email to
@@ -327,7 +336,7 @@
                                 dmca@trendybeatz.com
                             </a>.
                             </div>
-                        @endif
+                        
                     </div>
                 </dialog>
             </div>
@@ -443,8 +452,40 @@
                     No published songs are available for this album yet.
                 </p>
             @endforelse
-        </section>
-    </article>
+            </section>
+            
+            
+            
+            {{-- Google Preferred Source --}}
+            <div class="tb-google-favorite-banner">
+            
+                <div class="tb-google-favorite-info">
+                    <strong>
+                        Follow Trendy<span>Beatz</span>
+                    </strong>
+            
+                    <small>See more of us on Google Search.</small>
+                </div>
+            
+                <a
+                    id="tb-article-favorite"
+                    class="tb-google-favorite-button"
+                    href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
+                    target="_blank"
+                    rel="nofollow noopener"
+                >
+                    <img
+                        src="{{ asset('images/google-g.svg') }}"
+                        width="16"
+                        height="16"
+                        alt=""
+                    >
+                    <span>Add to favorites</span>
+                </a>
+            
+            </div>
+            
+            </article>
 
 
     {{-- The share section  --}}

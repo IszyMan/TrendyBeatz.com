@@ -309,7 +309,7 @@
                     $hasCopyrightPermission = $copyrightFilename !== null;
                 
                     $copyrightLabel = $hasCopyrightPermission
-                        ? 'Direct Copyright Permission'
+                        ? 'Express Copyright Authorization'
                         : 'Fair Use';
                 
                     $copyrightImageUrl = $hasCopyrightPermission
@@ -354,6 +354,13 @@
 
                     <div class="tb-copyright-body">
                         @if ($hasCopyrightPermission)
+                        
+                            <p class="tb-copyright-authorization-note">
+                                This copyright authorization was sent to our legal team via
+                                <a href="mailto:copyright@trendybeatz.com">
+                                    copyright@trendybeatz.com
+                                </a>.
+                            </p>
                             <img
                                 class="tb-copyright-image"
                                 src="{{ $copyrightImageUrl }}"
@@ -386,6 +393,8 @@
                             
 
                             </div>
+                            
+                            @endif
 
                         <div class="tb-copyright-dmca">
                             Do you still want a DMCA removal? Send a removal email to
@@ -393,7 +402,7 @@
                                 dmca@trendybeatz.com
                             </a>.
                             </div>
-                        @endif
+                        
                     </div>
                 </dialog>
                 
@@ -545,7 +554,7 @@
                     aria-haspopup="dialog"
                     aria-controls="tb-embed-license-dialog"
                 >
-                    <span class="tb-embed-license-label">Embed License:</span>
+                    <span class="tb-embed-license-label">YouTube Embed License:</span>
                     <span class="tb-embed-license-action">View License</span>
                 </button>
             </section>
@@ -575,9 +584,8 @@
                     <h2>Watch and Download {{ $displayTitle }} Legally</h2>
         
                     <p class="tb-music-copyright-notice">
-                        <strong>Copyright Notice:</strong>
-                        This video and its accompanying audio were published with
-                        direct permission from the copyright holder.
+                        <strong>Copyright Authorization/License:</strong>
+                            This song, its audio material and other associated copyrighted materials are expressly licensed to TrendyBeatz by the copyright holder.
                     </p>
         
         
@@ -597,7 +605,7 @@
                         aria-haspopup="dialog"
                         aria-controls="tb-copyright-dialog"
                     >
-                        <span class="tb-embed-license-label">Copyright License:</span>
+                        <span class="tb-embed-license-label">Music Download Copyright License:</span>
                         <span class="tb-embed-license-action">View License</span>
                     </button>
         
@@ -608,16 +616,46 @@
             </section>
         @endif
         <br>
-          <div id="taboola-below-article-thumbnails"></div>
-<script type="text/javascript">
-  window._taboola = window._taboola || [];
-  _taboola.push({
-    mode: 'alternating-thumbnails-a',
-    container: 'taboola-below-article-thumbnails',
-    placement: 'Below Article Thumbnails',
-    target_type: 'mix'
-  });
-</script>
+        
+        {{-- Google Preferred Source --}}
+        <div class="tb-google-favorite-banner">
+        
+            <div class="tb-google-favorite-info">
+                <strong>
+                    Follow Trendy<span>Beatz</span>
+                </strong>
+        
+                <small>See more of us on Google Search.</small>
+            </div>
+        
+            <a
+                id="tb-article-favorite"
+                class="tb-google-favorite-button"
+                href="https://www.google.com/preferences/favorites?q=trendybeatz.com"
+                target="_blank"
+                rel="nofollow noopener"
+            >
+                <img
+                    src="{{ asset('images/google-g.svg') }}"
+                    width="16"
+                    height="16"
+                    alt=""
+                >
+                <span>Add to favorites</span>
+            </a>
+        
+        </div><br>
+
+            <div id="taboola-below-article-thumbnails"></div>
+            <script type="text/javascript">
+              window._taboola = window._taboola || [];
+              _taboola.push({
+                mode: 'alternating-thumbnails-a',
+                container: 'taboola-below-article-thumbnails',
+                placement: 'Below Article Thumbnails',
+                target_type: 'mix'
+              });
+            </script>
 
     </article>
 

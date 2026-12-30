@@ -221,27 +221,73 @@
         <br>
 
 
-        <label class="admin-field admin-field-wide" >
-           <span style="color:red"> COPYRIGHT PERMISSION IMAGE</span>
-
+        <label class="admin-field admin-field-wide">
+            <span style="color: red;">
+                COPYRIGHT PERMISSION IMAGE
+            </span>
+        
             <input
                 type="file"
                 id="copyright-image"
                 name="copyright_image"
                 accept="image/jpeg,image/png,image/webp"
             >
-
+        
             <small>
                 Optional. JPG, PNG or WebP.
-                Without a permission image, the Fair Use notice is displayed.
+                Without a specific permission image, the listing
+                inherits applicable copyright permission or
+                displays the Fair Use notice.
             </small>
-
+        
             @error('copyright_image')
-                <span style="color: #b91c1c;">{{ $message }}</span>
+                <span style="color: #b91c1c;">
+                    {{ $message }}
+                </span>
             @enderror
         </label>
-
+        
         @if ($editing && filled($listing->copyright_image ?? null))
+            <div class="admin-field admin-field-wide">
+                <div
+                    id="listing-copyright-preview"
+                    style="position: relative; width: 90px;"
+                >
+                    <img
+                        src="{{ asset('images/copyright/' . basename($listing->copyright_image)) }}"
+                        alt="Current copyright permission"
+                        style="display: block; width: 90px; height: 90px; object-fit: contain; border: 1px solid #ddd; border-radius: 4px;"
+                    >
+        
+                    <button
+                        type="button"
+                        id="remove-listing-copyright-button"
+                        title="Remove copyright image"
+                        aria-label="Remove copyright image"
+                        style="position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; background: #dc2626; color: #fff; border: none; border-radius: 50%; font-size: 18px; line-height: 20px; padding: 0; cursor: pointer;"
+                    >
+                        &times;
+                    </button>
+                </div>
+        
+                <small
+                    id="listing-copyright-remove-message"
+                    style="color: #b91c1c;"
+                    hidden
+                >
+                    Copyright permission Image will be removed when you save changes.
+                </small>
+            </div>
+        @endif
+        
+        <input
+            type="hidden"
+            name="remove_copyright_image"
+            id="remove-listing-copyright-image"
+            value="{{ old('remove_copyright_image', 0) }}"
+        >
+
+       <!-- @if ($editing && filled($listing->copyright_image ?? null))
             <div class="admin-field admin-field-wide">
                 <img
                     src="{{ asset('images/copyright/' . basename($listing->copyright_image)) }}"
@@ -260,7 +306,7 @@
 
                 Remove this permission image and use the Fair Use notice
             </label>
-        @endif
+        @endif-->
 
          <br>
         
@@ -686,4 +732,52 @@
 
         loadArtistAlbums(true);
     });
+</script>
+
+<script>
+    (() => {
+        const removeButton = document.getElementById(
+            'remove-listing-copyright-button'
+        );
+
+        const removeInput = document.getElementById(
+            'remove-listing-copyright-image'
+        );
+
+        const preview = document.getElementById(
+            'listing-copyright-preview'
+        );
+
+        const message = document.getElementById(
+            'listing-copyright-remove-message'
+        );
+
+        const fileInput = document.getElementById(
+            'copyright-image'
+        );
+
+        if (!removeButton) {
+            return;
+        }
+
+        removeButton.addEventListener('click', () => {
+            removeInput.value = '1';
+            preview.hidden = true;
+            message.hidden = false;
+            fileInput.value = '';
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                removeInput.value = '0';
+                message.hidden = true;
+                preview.hidden = true;
+            }
+        });
+
+        if (removeInput.value === '1') {
+            preview.hidden = true;
+            message.hidden = false;
+        }
+    })();
 </script>

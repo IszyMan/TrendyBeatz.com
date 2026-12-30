@@ -27,7 +27,7 @@
                     type="search"
                     name="search"
                     value="{{ $search }}"
-                    placeholder="ID, title or artist"
+                    placeholder="ID, title, artist or album"
                 >
             </label>
 
@@ -63,6 +63,7 @@
                         <th>Published</th>
                         <th>Posted by</th>
                         <th>Date</th>
+                        <th>Media Availability</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -89,6 +90,57 @@
                                         $listing->created_at
                                     )->format('M d, Y')
                                     : '—' }}
+                            </td>
+                            
+                            <td>
+                                <div class="admin-media-availability">
+                                    @php
+                                        $mediaItems = [
+                                            [
+                                                'label' => 'YT',
+                                                'name' => 'YouTube',
+                                                'class' => 'media-youtube',
+                                                'available' => filled($listing->youtube_embed_url),
+                                            ],
+                                            [
+                                                'label' => 'AM',
+                                                'name' => 'Audiomack',
+                                                'class' => 'media-audiomack',
+                                                'available' => filled($listing->audiomack_embed_url),
+                                            ],
+                                            [
+                                                'label' => 'Digital',
+                                                'name' => 'Digital Link',
+                                                'class' => 'media-digital',
+                                                'available' => filled($listing->buy_song),
+                                            ],
+                                            [
+                                                'label' => 'MP3',
+                                                'name' => 'MP3 Download',
+                                                'class' => 'media-mp3',
+                                                'available' => filled($listing->track_url),
+                                            ],
+                                        ];
+                                    @endphp
+                            
+                                    @foreach ($mediaItems as $media)
+                                        <span
+                                            @class([
+                                                'admin-media-badge',
+                                                $media['class'],
+                                                'is-available' => $media['available'],
+                                                'is-unavailable' => !$media['available'],
+                                            ])
+                                            title="{{ $media['name'] }}: {{ $media['available'] ? 'Available' : 'Not available' }}"
+                                        >
+                                            <span class="admin-media-symbol">
+                                                {{ $media['available'] ? '✓' : '×' }}
+                                            </span>
+                            
+                                            {{ $media['label'] }}
+                                        </span>
+                                    @endforeach
+                                </div>
                             </td>
 
                             <td>
@@ -131,7 +183,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8">
+                            <td colspan="9">
                                 No listings found.
                             </td>
                         </tr>

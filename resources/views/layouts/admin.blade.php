@@ -642,7 +642,68 @@ a.tb-pagination-link:hover,
     color: #b91c1c;
 }
  
+/* Listing Media Availability */
 
+.admin-media-availability {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.admin-media-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: default;
+}
+
+.admin-media-symbol {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* YouTube - Purple */
+
+.admin-media-badge.media-youtube.is-available {
+    background: #e1f4e7;
+    color: #16803d;
+}
+
+/* Audiomack - Orange */
+
+.admin-media-badge.media-audiomack.is-available {
+    background: #e1f4e7;
+    color: #16803d;
+}
+
+/* Digital Link - Blue */
+
+.admin-media-badge.media-digital.is-available {
+    background: #e1f4e7;
+    color: #16803d;
+}
+
+/* MP3 Download - Green */
+
+.admin-media-badge.media-mp3.is-available {
+    background: #e1f4e7;
+    color: #16803d;
+}
+
+/* All unavailable media - Red */
+
+.admin-media-badge.is-unavailable {
+    background: #fce8e8;
+    color: #c62828;
+}
 
 </style> 
 

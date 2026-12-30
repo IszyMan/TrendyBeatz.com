@@ -99,9 +99,24 @@
                 @endif
 
                 @if (filled($artist->Genres))
+                    @php
+                        $artistGenre = strtolower(trim((string) $artist->Genres));
+                    @endphp
+                
                     <p>
                         <strong>Genre:</strong>
-                        <span>{{ $artist->Genres }}</span>
+                        <span>
+                            @if (in_array($artistGenre, ['highlife', 'gospel'], true))
+                                <a
+                                    href="{{ url('/musics/' . $artistGenre) }}"
+                                    style="text-decoration: none;"
+                                >
+                                    {{ $artist->Genres }}
+                                </a>
+                            @else
+                                {{ $artist->Genres }}
+                            @endif
+                        </span>
                     </p>
                 @endif
 
@@ -129,7 +144,7 @@
                     $hasCopyrightPermission = $copyrightFilename !== null;
                 
                     $copyrightLabel = $hasCopyrightPermission
-                        ? 'Direct Copyright Permission'
+                        ? 'Express Copyright Authorization'
                         : 'Fair Use';
                 
                     $copyrightImageUrl = $hasCopyrightPermission
@@ -174,6 +189,13 @@
                 
                     <div class="tb-copyright-body">
                         @if ($hasCopyrightPermission)
+                        
+                            <p class="tb-copyright-authorization-note">
+                                This copyright authorization was sent to our legal team via
+                                <a href="mailto:copyright@trendybeatz.com">
+                                    copyright@trendybeatz.com
+                                </a>.
+                            </p>
                             <img
                                 class="tb-copyright-image"
                                 src="{{ $copyrightImageUrl }}"
@@ -203,14 +225,16 @@
                                     respective pages.
                                 </p>
                             </div>
+                            
+                            @endif
                 
                             <div class="tb-copyright-dmca">
-                                Do you still want a DMCA removal? Send a removal email to
+                            <b>    Do you still want a DMCA removal? Send a removal email to
                                 <a href="mailto:dmca@trendybeatz.com">
                                     dmca@trendybeatz.com
-                                </a>.
+                                </a></b>
                             </div>
-                        @endif
+                        
                     </div>
                 </dialog>
             </div>
